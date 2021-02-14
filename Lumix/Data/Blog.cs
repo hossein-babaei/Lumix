@@ -43,7 +43,7 @@ namespace Lumix.Data
         [StringLength(256, MinimumLength = 50, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string MetaDescription { get; set; }
 
-        [Display(Name = "متا ایندکس سئو")]
+        [Display(Name = "توسط ربات های جستجو دیده شود؟")]
         [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
         public bool IndexMeta { get; set; }
 

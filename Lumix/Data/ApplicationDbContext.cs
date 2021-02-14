@@ -17,8 +17,13 @@ namespace Lumix.Data
 
         public DbSet<AdminTheme> AdminTheme { get; set; }
         public DbSet<ApplicationUser> ApplicationUser { get; set; }
+        public DbSet<Blog> Blog { get; set; }
+        public DbSet<BlogTag> BlogTag { get; set; }
         public DbSet<Config> Config { get; set; }
         public DbSet<ContactUs> ContactUs { get; set; }
+        public DbSet<HomeCategoryBox> HomeCategoryBoxes { get; set; }
+        public DbSet<HomeFeatureBox> HomeFeatureBoxes { get; set; }
+        public DbSet<MainMenu> MainMenu { get; set; }
         public DbSet<MainSlider> MainSlider { get; set; }
         public DbSet<Product> Product { get; set; }
         public DbSet<ProductGallery> ProductGallery { get; set; }

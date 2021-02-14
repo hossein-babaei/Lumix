@@ -1,0 +1,99 @@
+﻿@model Tag
+
+@{
+    ViewData["pageId"] = 3;
+    ViewData["Title"] = "تگ جدید";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@section Scripts{
+    <script src="~/lib/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('PageContent', {
+            customConfig: '/lib/ckeditor/Config.js'
+        });
+    </script>
+}
+<style>
+    #create-form .fa-clone {
+        position: absolute;
+        cursor: pointer;
+        left: 0;
+        color: #ff0000;
+        border: 1px solid #ff0000;
+        border-radius: 5px;
+        padding: 3px;
+        font-size: 20px
+    }
+</style>
+<div class="uk-grid-collapse uk-child-width-1-1@s uk-margin-bottom" uk-grid>
+    <div class="uk-width-auto@m">
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+            <li><a asp-action="Tag" asp-controller="Admin">تگ ها</a></li>
+            <li><span>@ViewData["Title"]</span></li>
+        </ul>
+    </div>
+    <div class="uk-width-expand@m uk-flex uk-flex-left">
+        <a class="uk-button uk-button-secondary" asp-action="Tag">بازگشت</a>
+    </div>
+</div>
+<form id="create-form" asp-action="CreateTag" asp-controller="Admin" method="post">
+    <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+        <div>
+            <div class="box">
+                <div asp-validation-summary="ModelOnly" class="uk-text-danger"></div>
+                <div class="uk-grid-small uk-child-width-1-1@s uk-child-width-1-2@m" uk-grid>
+                    <div>
+                        <label asp-for="Name" class="uk-form-label"></label>
+                        <input asp-for="Name" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="Name" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-position-relative">
+                        <span class="far fa-clone" onclick="tagDuplicate('create')"></span>
+                        <label asp-for="UniqueName" class="uk-form-label"></label>
+                        <input asp-for="UniqueName" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="UniqueName" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Type" class="uk-form-label"></label>
+                        <select asp-for="Type" class="uk-select uk-border-rounded">
+                            <option value="@((byte)TagType.Product)">مخصوص محصول</option>
+                            <option value="@((byte)TagType.Blog)">مخصوص وبلاگ</option>
+                        </select>
+                        <span asp-validation-for="Type" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="IndexMeta" class="uk-form-label"></label>
+                        <div class="uk-margin-small uk-grid-small uk-child-width-auto uk-grid">
+                            <label><input class="uk-radio" type="radio" name="IndexMeta" value="true" checked /> ایندکس شود</label>
+                            <label><input class="uk-radio" type="radio" name="IndexMeta" value="false" /> ایندکس نشود</label>
+                        </div>
+                        <span asp-validation-for="IndexMeta" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1">
+                        <label asp-for="MetaTitle" class="uk-form-label"></label>
+                        <input asp-for="MetaTitle" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="MetaTitle" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1">
+                        <label asp-for="MetaDesc" class="uk-form-label"></label>
+                        <input asp-for="MetaDesc" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="MetaDesc" class="uk-text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="box">
+                <label asp-for="PageContent" class="uk-form-label"></label>
+                <textarea asp-for="PageContent" class="uk-input uk-border-rounded"></textarea>
+                <span asp-validation-for="PageContent" class="uk-text-danger"></span>
+            </div>
+        </div>
+    </div>
+</form>
+<div>
+    <div class="box uk-text-center uk-margin-top">
+        <button type="button" class="uk-button uk-button-primary" onclick="submitForm('#create-form')">ثبت اطلاعات</button>
+    </div>
+</div>

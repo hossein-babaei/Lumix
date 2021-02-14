@@ -131,24 +131,6 @@ img[data-src][src*='data:image'] {
     transition: all 400ms ease-in-out;
 }
 
-.uk-button-primary {
-    background-color: #0d7d7e;
-    color: #fff;
-    border: 1px solid transparent;
-}
-    /* Hover + Focus */
-    .uk-button-primary:hover,
-    .uk-button-primary:focus {
-        background-color: #0d6667;
-        color: #fff;
-    }
-    /* OnClick + Active */
-    .uk-button-primary:active,
-    .uk-button-primary.uk-active {
-        background-color: #0d6667;
-        color: #fff;
-    }
-
 .uk-radio,
 .uk-checkbox {
     border: 1px solid #cccccc;
@@ -157,7 +139,7 @@ img[data-src][src*='data:image'] {
     .uk-radio:focus,
     .uk-checkbox:focus {
         outline: none;
-        border-color: #0d7d7e;
+        border-color: #bba99d;
     }
     /*
  * Checked
@@ -165,22 +147,22 @@ img[data-src][src*='data:image'] {
     .uk-radio:checked,
     .uk-checkbox:checked,
     .uk-checkbox:indeterminate {
-        background-color: #0d7d7e;
+        background-color: #bba99d;
         border-color: transparent;
     }
         /* Focus */
         .uk-radio:checked:focus,
         .uk-checkbox:checked:focus,
         .uk-checkbox:indeterminate:focus {
-            background-color: #0d6667;
+            background-color: #9b897c;
         }
 
 .uk-button-text::before {
-    border-color: #0d7d7e
+    border-color: #bba99d
 }
 
 .uk-button-text, .uk-button-text:hover {
-    color: #0d7d7e
+    color: #bba99d
 }
 
 .uk-lightbox {
@@ -213,11 +195,11 @@ img[data-src][src*='data:image'] {
 }
 
 .main-color {
-    color: #0d7d7e;
+    color: #bba99d;
 }
 
 .bg-color {
-    background-color: #0d7d7e;
+    background-color: #bba99d;
 }
 
 .bg-w {

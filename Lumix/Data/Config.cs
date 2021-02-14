@@ -7,13 +7,21 @@ namespace Lumix.Data
         [Key]
         public int Id { get; set; }
 
-        [Display(Name = "تلفن")]
+        [Display(Name = "تلفن اصلی")]
         [StringLength(20, MinimumLength = 11, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Tel { get; set; }
 
-        [Display(Name = "تلفن همراه")]
+        [Display(Name = "تلفن دوم")]
+        [StringLength(20, MinimumLength = 11, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string Tel2 { get; set; }
+
+        [Display(Name = "تلفن همراه اصلی")]
         [StringLength(20, MinimumLength = 11, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Mobile { get; set; }
+
+        [Display(Name = "تلفن همراه دوم")]
+        [StringLength(20, MinimumLength = 11, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string Mobile2 { get; set; }
 
         [Display(Name = "ایمیل")]
         [StringLength(128, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
@@ -59,33 +67,33 @@ namespace Lumix.Data
         [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Whatsapp { get; set; }
 
-        [Display(Name = "مرکز پیام")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string SmsCenter { get; set; }
+        //[Display(Name = "مرکز پیام")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string SmsCenter { get; set; }
 
-        [Display(Name = "نام کاربری پیامک")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string SmsUser { get; set; }
+        //[Display(Name = "نام کاربری پیامک")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string SmsUser { get; set; }
 
-        [Display(Name = "کلمه عبور پیامک")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string SmsPass { get; set; }
+        //[Display(Name = "کلمه عبور پیامک")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string SmsPass { get; set; }
 
-        [Display(Name = "دامنه SMTP")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string MailSmtpDomain { get; set; }
+        //[Display(Name = "دامنه SMTP")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string MailSmtpDomain { get; set; }
 
-        [Display(Name = "نام کاربری ایمیل")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string MailUserName { get; set; }
+        //[Display(Name = "نام کاربری ایمیل")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string MailUserName { get; set; }
 
-        [Display(Name = "کلمه عبور ایمیل")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string MailPassword { get; set; }
+        //[Display(Name = "کلمه عبور ایمیل")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string MailPassword { get; set; }
 
-        [Display(Name = "عنوان ایمیل")]
-        [StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
-        public string MailDisplayName { get; set; }
+        //[Display(Name = "عنوان ایمیل")]
+        //[StringLength(50, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        //public string MailDisplayName { get; set; }
 
         [Display(Name = "دامنه سایت")]
         [StringLength(50, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]

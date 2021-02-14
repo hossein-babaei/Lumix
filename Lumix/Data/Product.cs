@@ -39,12 +39,18 @@ namespace Lumix.Data
         [StringLength(256, MinimumLength = 40, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string MetaDescription { get; set; }
 
-        [Display(Name = "متا ایندکس سئو")]
+        [Display(Name = "توسط ربات های جستجو دیده شود؟")]
         [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
         public bool IndexMeta { get; set; }
 
         [Display(Name = "کلیک ها")]
         public int Clicks { get; set; } = 0;
+
+        [Display(Name = "ویژه باشد؟")]
+        public bool IsSpecial { get; set; } = false;
+
+        [Display(Name = "وضعیت موجودی")]
+        public bool Stock { get; set; } = true;
 
         public ICollection<ProductTag> ProductTags { get; set; }
         public ICollection<ProductGallery> ProductGallery { get; set; }

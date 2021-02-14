@@ -71,6 +71,7 @@ namespace Lumix
             });
 
             services.AddControllersWithViews();
+            services.AddRazorPages();
 
             services.ConfigureApplicationCookie(options =>
             {

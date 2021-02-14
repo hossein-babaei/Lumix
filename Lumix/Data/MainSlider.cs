@@ -34,9 +34,5 @@ namespace Lumix.Data
         [Display(Name = "ترتیب")]
         [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
         public byte Sort { get; set; }
-
-        [Display(Name = "نوع")]
-        [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
-        public byte Type { get; set; }
     }
 }
