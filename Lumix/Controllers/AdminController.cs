@@ -8,8 +8,10 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ResizeImageASPNETCore;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -359,8 +361,7 @@ namespace Lumix.Controllers
         public async Task<IActionResult> Tag(int? pageNumber)
         {
             var pageNum = pageNumber ?? 1;
-            var onePageOfData = await db.Tags.AsNoTracking().OrderByDescending(a => a.Id).ToPagedListAsync(pageNum, 10);
-            ViewBag.data = onePageOfData;
+            ViewBag.data = await db.Tags.AsNoTracking().OrderByDescending(a => a.Id).ToPagedListAsync(pageNum, 10);
             return View();
         }
 
@@ -1067,6 +1068,12 @@ namespace Lumix.Controllers
         [HttpPost]
         public async Task<IActionResult> Slider(MainSlider m, IFormFile picture, IFormFile pictureSm)
         {
+            if (await db.MainSlider.AnyAsync(a => a.Sort.Equals(m.Sort)))
+            {
+                TempData["msg"] = $"ترتیب با عدد {m.Sort} تکراری است. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
             if (!ModelState.IsValid)
             {
                 TempData["msg"] = "عملیات با خطا مواجه شد. لطفا مقادیر فرم را بررسی و دوباره ارسال کنید. |danger";
@@ -1156,6 +1163,13 @@ namespace Lumix.Controllers
             string newpd = "";
             if (ModelState.IsValid)
             {
+                if (await db.MainSlider.AnyAsync(a => !a.Id.Equals(m.Id) && a.Sort.Equals(m.Sort)))
+                {
+                    msg = $"ترتیب با عدد {m.Sort} تکراری است.";
+                    stat = "danger";
+                    return Json(new { message = msg, status = stat });
+                }
+
                 if (newExpire.HasValue)
                 {
                     m.Expire = newExpire.Value;
@@ -1592,6 +1606,1111 @@ namespace Lumix.Controllers
                 message = msg,
                 status = stat
             });
+        }
+        #endregion
+
+        #region HomeFeatureBox
+        [HttpGet]
+        public async Task<IActionResult> HomeFeatureBox()
+        {
+            return View(await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> HomeFeatureBox(HomeFeatureBox m, IFormFile image)
+        {
+            if (ModelState.IsValid)
+            {
+                if (await db.HomeFeatureBoxes.AnyAsync(a => a.Sort.Equals(m.Sort)))
+                {
+                    TempData["msg"] = $"ترتیب با عدد {m.Sort} تکراری است. |danger";
+                    return Redirect(Request.Headers["Referer"].ToString());
+                }
+
+                if (image != null)
+                {
+                    if (image.Length <= 512000)
+                    {
+                        if (image.ContentType == "image/svg+xml")
+                        {
+                            var fileName = Path.GetRandomFileName() + Path.GetExtension(image.FileName).ToLower();
+                            var path = Path.Combine(_environment.WebRootPath, "img", fileName);
+
+                            if (!Directory.Exists(Path.Combine(_environment.WebRootPath, "img")))
+                            {
+                                Directory.CreateDirectory(Path.Combine(_environment.WebRootPath, "img"));
+                            }
+
+                            using (var stream = new FileStream(path, FileMode.Create))
+                            {
+                                await image.CopyToAsync(stream);
+                            }
+                            try
+                            {
+                                m.Logo = fileName;
+                                db.Add(m);
+                                await db.SaveChangesAsync();
+                                TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+                            }
+                            catch (Exception e)
+                            {
+                                TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+                            }
+                        }
+                        else
+                        {
+                            TempData["msg"] = "لطفا یک فایل با پسوند svg انتخاب کنید |danger";
+                        }
+                    }
+                    else
+                    {
+                        TempData["msg"] = "آخرین حجم مجاز برای این تصویر 512 کیلوبایت است |danger";
+                    }
+                }
+                else
+                {
+                    TempData["msg"] = "لطفا یک آیکون انتخاب کنید |danger";
+                }
+            }
+            else
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. لطفا مقادیر فرم را بررسی و دوباره ارسال کنید. |danger";
+            }
+            return RedirectToAction(nameof(HomeFeatureBox));
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditHomeFeatureBox(HomeFeatureBox m)
+        {
+            string msg;
+            string stat;
+            if (ModelState.IsValid)
+            {
+                if (await db.HomeFeatureBoxes.AnyAsync(a => !a.Id.Equals(m.Id) && a.Sort.Equals(m.Sort)))
+                {
+                    msg = $"ترتیب با عدد {m.Sort} تکراری است.";
+                    stat = "danger";
+                    return Json(new { message = msg, status = stat });
+                }
+
+                db.Update(m);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    msg = "تغییرات با موفقیت ذخیره شد";
+                    stat = "success";
+                }
+                catch (DbUpdateException e)
+                {
+                    msg = "خطا در ذخیره اطلاعات و برقراری ارتباط با پایگاه داده رخ داده است. لطفا مجدد تلاش کنید. جزئیات: " + e.Message;
+                    stat = "danger";
+                }
+                catch (Exception e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "خطا در اعتبار سنجی فرم وجود دارد. لطفا فرم را بررسی و سپس تلاش کنید.";
+                stat = "danger";
+            }
+            return Json(new { message = msg, status = stat });
+        }
+
+        public async Task<JsonResult> RemoveHomeFeatureBox(int id)
+        {
+            string msg;
+            string stat;
+            var i = await db.HomeFeatureBoxes.FindAsync(id);
+            if (i != null)
+            {
+                db.Remove(i);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    msg = "عملیات حذف موفقیت آمیز بود.";
+                    stat = "success";
+                }
+                catch (DbUpdateException e)
+                {
+                    msg = "خطا در ذخیره اطلاعات و برقراری ارتباط با پایگاه داده رخ داده است. لطفا مجدد تلاش کنید. جزئیات: " + e.Message;
+                    stat = "danger";
+                }
+                catch (Exception e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+                //deleting from disk
+                var path = Path.Combine(_environment.WebRootPath, "img", i.Logo);
+                FileInfo fi = new FileInfo(path);
+                try
+                {
+                    fi.Delete();
+                }
+                catch (IOException e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "مورد درخواستی یافت نشد";
+                stat = "danger";
+            }
+            return Json(new { message = msg, status = stat });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditHomeFeatureBox(IFormFile image, int id)
+        {
+            string stat;
+            string msg;
+            if (image != null)
+            {
+                if (image.Length <= 512000)
+                {
+                    if (image.ContentType == "image/svg+xml")
+                    {
+                        var path = Path.Combine(_environment.WebRootPath, "img");
+                        var i = await db.HomeFeatureBoxes.FindAsync(id);
+                        if (System.IO.File.Exists(path + i.Logo))
+                        {
+                            try
+                            {
+                                System.IO.File.Delete(path + i.Logo);
+                            }
+                            catch (IOException e)
+                            {
+                                msg = "خطا! فایل تصویری در حال استفاده در یک پردازش دیگر است. لطفا دوباره امتحان کنید. جزئیات: " + e.Message;
+                                stat = "uk-alert-danger";
+                                return Json(new { message = msg, status = stat });
+                            }
+                        }
+
+                        var fileName = Path.GetRandomFileName() + Path.GetExtension(image.FileName).ToLower();
+                        var P = Path.Combine(_environment.WebRootPath, "img", fileName);
+                        using (var stream = new FileStream(P, FileMode.Create))
+                        {
+                            image.CopyTo(stream);
+                        }
+                        try
+                        {
+                            i.Logo = fileName;
+                            db.Update(i);
+                            await db.SaveChangesAsync();
+                            msg = "تصویر با موفقیت آپلود و جایگزین شد";
+                            stat = "success";
+                        }
+                        catch (NotImplementedException notImp)
+                        {
+                            msg = notImp.Message;
+                            stat = "danger";
+                        }
+                    }
+                    else
+                    {
+                        msg = "لطفا از فرمت jpg  یا png استفاده کنید";
+                        stat = "danger";
+                    }
+                }
+                else
+                {
+                    msg = "حجم تصویر بیشتر از 512 کیلوبایت است";
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "لطفا یک تصویر انتخاب کنید.";
+                stat = "danger";
+            }
+            return Json(new
+            {
+                message = msg,
+                status = stat
+            });
+        }
+        #endregion
+
+        #region HomeCategoryBox
+        [HttpGet]
+        public async Task<IActionResult> HomeCategoryBox()
+        {
+            return View(await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> HomeCategoryBox(HomeCategoryBox m, IFormFile picture, IFormFile pictureSm)
+        {
+            if (await db.HomeCategoryBoxes.AnyAsync(a => a.Sort.Equals(m.Sort)))
+            {
+                TempData["msg"] = $"ترتیب با عدد {m.Sort} تکراری است. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
+            if (!ModelState.IsValid)
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. لطفا مقادیر فرم را بررسی و دوباره ارسال کنید. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+            if (picture == null)
+            {
+                TempData["msg"] = "لطفا یک تصویر انتخاب کنید |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+            if (pictureSm == null)
+            {
+                TempData["msg"] = "لطفا یک تصویر موبایل انتخاب کنید |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
+            if (picture.Length > 512000)
+            {
+                TempData["msg"] = "آخرین حجم مجاز برای این تصویر 512 کیلوبایت است |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+            if (pictureSm.Length > 512000)
+            {
+                TempData["msg"] = "آخرین حجم مجاز برای این تصویر موبایل 512 کیلوبایت است |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
+            var validTypes = new string[] { "image/jpeg", "image/png", "image/webp" };
+
+            if (!validTypes.Contains(picture.ContentType))
+            {
+                TempData["msg"] = "فرمت قایل ارسالی مجاز نیست. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+            if (!validTypes.Contains(pictureSm.ContentType))
+            {
+                TempData["msg"] = "فرمت فایل ارسالی برای موبایل مجاز نیست. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
+
+            var fileName = Path.GetRandomFileName() + Path.GetExtension(picture.FileName).ToLower();
+            var path = Path.Combine(_environment.WebRootPath, "img\\home-category", fileName);
+
+            var fileNameSm = Path.GetRandomFileName() + Path.GetExtension(pictureSm.FileName).ToLower();
+            var pathSm = Path.Combine(_environment.WebRootPath, "img\\home-category", fileNameSm);
+
+            if (!Directory.Exists(Path.Combine(_environment.WebRootPath, "img\\home-category")))
+            {
+                Directory.CreateDirectory(Path.Combine(_environment.WebRootPath, "img\\home-category"));
+            }
+
+            using (var stream = new FileStream(path, FileMode.Create))
+            {
+                await picture.CopyToAsync(stream);
+            }
+            using (var stream = new FileStream(pathSm, FileMode.Create))
+            {
+                await pictureSm.CopyToAsync(stream);
+            }
+
+            try
+            {
+                m.BigPicture = fileName;
+                m.SmallPicture = fileNameSm;
+                db.Add(m);
+                await db.SaveChangesAsync();
+                TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+            }
+            catch (Exception e)
+            {
+                TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+            }
+            return RedirectToAction(nameof(HomeCategoryBox));
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditHomeCategoryBox(HomeCategoryBox m)
+        {
+            string msg;
+            string stat;
+            if (ModelState.IsValid)
+            {
+                if (await db.HomeCategoryBoxes.AnyAsync(a => !a.Id.Equals(m.Id) && a.Sort.Equals(m.Sort)))
+                {
+                    msg = $"ترتیب با عدد {m.Sort} تکراری است.";
+                    stat = "danger";
+                    return Json(new { message = msg, status = stat });
+                }
+
+                db.Update(m);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    msg = "تغییرات با موفقیت ذخیره شد";
+                    stat = "success";
+                }
+                catch (DbUpdateException e)
+                {
+                    msg = "خطا در ذخیره اطلاعات و برقراری ارتباط با پایگاه داده رخ داده است. لطفا مجدد تلاش کنید. جزئیات: " + e.Message;
+                    stat = "danger";
+                }
+                catch (Exception e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "خطا در اعتبار سنجی فرم وجود دارد. لطفا فرم را بررسی و سپس تلاش کنید.";
+                stat = "danger";
+            }
+            return Json(new { message = msg, status = stat });
+        }
+
+        public async Task<JsonResult> RemoveHomeCategoryBox(int id)
+        {
+            string msg;
+            string stat;
+            var i = await db.HomeCategoryBoxes.FindAsync(id);
+            if (i != null)
+            {
+                db.Remove(i);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    msg = "عملیات حذف موفقیت آمیز بود.";
+                    stat = "success";
+                }
+                catch (DbUpdateException e)
+                {
+                    msg = "خطا در ذخیره اطلاعات و برقراری ارتباط با پایگاه داده رخ داده است. لطفا مجدد تلاش کنید. جزئیات: " + e.Message;
+                    stat = "danger";
+                }
+                catch (Exception e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+                //deleting from disk
+                var path = Path.Combine(_environment.WebRootPath, "img\\home-category", i.BigPicture);
+                var pathSm = Path.Combine(_environment.WebRootPath, "img\\home-category", i.SmallPicture);
+                FileInfo fi = new FileInfo(path);
+                FileInfo fiSm = new FileInfo(pathSm);
+                try
+                {
+                    fi.Delete();
+                    fiSm.Delete();
+                }
+                catch (IOException e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "مورد درخواستی یافت نشد";
+                stat = "danger";
+            }
+            return Json(new { message = msg, status = stat });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditHomeCategoryBoxImage(IFormFile image, int id)
+        {
+            string stat;
+            string msg;
+            if (image != null)
+            {
+                if (image.Length <= 512000)
+                {
+                    if (image.ContentType == "image/jpeg" || image.ContentType == "image/png" || image.ContentType == "image/webp")
+                    {
+                        var i = await db.HomeCategoryBoxes.FindAsync(id);
+
+                        var path = Path.Combine(_environment.WebRootPath, "img\\home-category", i.BigPicture);
+                        if (System.IO.File.Exists(path))
+                        {
+                            try
+                            {
+                                System.IO.File.Delete(path);
+                            }
+                            catch (IOException e)
+                            {
+                                msg = "خطا! فایل تصویری در حال استفاده در یک پردازش دیگر است. لطفا دوباره امتحان کنید. جزئیات: " + e.Message;
+                                stat = "uk-alert-danger";
+                                return Json(new { message = msg, status = stat });
+                            }
+                        }
+
+                        var fileName = Path.GetRandomFileName() + Path.GetExtension(image.FileName).ToLower();
+                        var P = Path.Combine(_environment.WebRootPath, "img\\home-category", fileName);
+                        using (var stream = new FileStream(P, FileMode.Create))
+                        {
+                            image.CopyTo(stream);
+                        }
+                        try
+                        {
+                            i.BigPicture = fileName;
+                            db.Update(i);
+                            await db.SaveChangesAsync();
+                            msg = "تصویر با موفقیت آپلود و جایگزین شد";
+                            stat = "success";
+                        }
+                        catch (NotImplementedException notImp)
+                        {
+                            msg = notImp.Message;
+                            stat = "danger";
+                        }
+                    }
+                    else
+                    {
+                        msg = "لطفا از فرمت jpg  یا png استفاده کنید";
+                        stat = "danger";
+                    }
+                }
+                else
+                {
+                    msg = "حجم تصویر بیشتر از 512 کیلوبایت است";
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "لطفا یک تصویر انتخاب کنید.";
+                stat = "danger";
+            }
+            return Json(new
+            {
+                message = msg,
+                status = stat
+            });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditHomeCategoryBoxImageSm(IFormFile image, int id)
+        {
+            string stat;
+            string msg;
+            if (image != null)
+            {
+                if (image.Length <= 512000)
+                {
+                    if (image.ContentType == "image/jpeg" || image.ContentType == "image/png" || image.ContentType == "image/webp")
+                    {
+                        var i = await db.HomeCategoryBoxes.FindAsync(id);
+
+                        var path = Path.Combine(_environment.WebRootPath, "img\\home-category", i.SmallPicture);
+                        if (System.IO.File.Exists(path))
+                        {
+                            try
+                            {
+                                System.IO.File.Delete(path);
+                            }
+                            catch (IOException e)
+                            {
+                                msg = "خطا! فایل تصویری در حال استفاده در یک پردازش دیگر است. لطفا دوباره امتحان کنید. جزئیات: " + e.Message;
+                                stat = "uk-alert-danger";
+                                return Json(new { message = msg, status = stat });
+                            }
+                        }
+
+                        var fileName = Path.GetRandomFileName() + Path.GetExtension(image.FileName).ToLower();
+                        var P = Path.Combine(_environment.WebRootPath, "img\\home-category", fileName);
+                        using (var stream = new FileStream(P, FileMode.Create))
+                        {
+                            image.CopyTo(stream);
+                        }
+                        try
+                        {
+                            i.SmallPicture = fileName;
+                            db.Update(i);
+                            await db.SaveChangesAsync();
+                            msg = "تصویر با موفقیت آپلود و جایگزین شد";
+                            stat = "success";
+                        }
+                        catch (NotImplementedException notImp)
+                        {
+                            msg = notImp.Message;
+                            stat = "danger";
+                        }
+                    }
+                    else
+                    {
+                        msg = "لطفا از فرمت jpg  یا png استفاده کنید";
+                        stat = "danger";
+                    }
+                }
+                else
+                {
+                    msg = "حجم تصویر بیشتر از 512 کیلوبایت است";
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "لطفا یک تصویر انتخاب کنید.";
+                stat = "danger";
+            }
+            return Json(new
+            {
+                message = msg,
+                status = stat
+            });
+        }
+        #endregion
+
+        #region Product
+        [HttpGet]
+        public async Task<IActionResult> Product(int? p)
+        {
+            var pageNum = p ?? 1;
+
+            return View(await db.Product.OrderByDescending(a => a.LastUpdate).ToPagedListAsync(pageNum, 15));
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> GetAllTags()
+        {
+            return Json(await db.Tags.Where(a => a.Type.Equals((byte)TagType.Product)).Select(a => new { a.Id, a.Name }).ToListAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Product(string filterBy, string param, int? pageNumber)
+        {
+            var data = db.Product.AsQueryable();
+            switch (filterBy)
+            {
+                case "name":
+                    data = data.Where(a => a.Title.Contains(param));
+                    break;
+                case "code":
+                    param = param.PersianToEnglish();
+                    data = data.Where(a => a.Code.Equals(param));
+                    break;
+                case "tag":
+                    var tagDetail = await db.Tags.AsNoTracking().SingleAsync(a => a.Id.Equals(Convert.ToInt32(param)));
+                    var productIds = await db.ProductTag.Where(a => a.TagId.Equals(tagDetail.Id)).Select(a => a.ProductId).ToListAsync();
+                    data = data.Where(a => productIds.Contains(a.Id)).OrderByDescending(a => a.Id);
+                    break;
+                case "special":
+                    data.Where(a => a.IsSpecial);
+                    break;
+                default:
+                    break;
+            }
+            ViewBag.filterBy = filterBy;
+            ViewBag.param = param;
+
+            var pageNum = pageNumber ?? 1;
+
+            return PartialView("_Product", await data.OrderByDescending(a => a.Id).ToPagedListAsync(pageNum, 15));
+        }
+
+        [HttpGet]
+        public IActionResult CreateProduct()
+        {
+            return View("~/Views/Admin/Create/Product.cshtml");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateProduct(Product p)
+        {
+            if (ModelState.IsValid)
+            {
+                if (await db.Product.AsNoTracking().AnyAsync(a => a.Title.Equals(p.Title) || a.Code.Equals(p.Code)))
+                {
+                    TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: عنوان یا کد این محصول تکراری است. |danger";
+                    return RedirectToAction("Product");
+                }
+
+                p.LastUpdate = DateTime.Now;
+                db.Add(p);
+                try
+                {
+                    await db.SaveChangesAsync();
+
+                    string shortLink = _linkTools.GenerateShortLink(5, ShortLinkType.Product);
+                    db.Add(new ShortLink
+                    {
+                        ItemId = p.Id,
+                        ShortKey = shortLink,
+                        Type = (byte)ShortLinkType.Product
+                    });
+
+                    await db.SaveChangesAsync();
+                    TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+                    return RedirectToAction("Product");
+                }
+                catch (Exception e)
+                {
+                    TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+                }
+            }
+            else
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: خطای اعتبار سنجی فرم رخ داده است؛ لطفا فرم را بررسی کنید. |danger";
+            }
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditProduct(int? id)
+        {
+            if (!id.HasValue) return NotFound();
+
+            var product = await db.Product.Where(a => a.Id.Equals(id)).AsNoTracking().SingleOrDefaultAsync();
+
+            if (product == null) return NotFound();
+
+            return View("~/Views/Admin/Edit/Product.cshtml", product);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditProduct(Product p)
+        {
+            if (await db.Product.AsNoTracking().AnyAsync(a => (a.Title.Equals(p.Title) || a.Code.Equals(p.Code)) && !a.Id.Equals(p.Id)))
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: عنوان یا کد این محصول تکراری است. |danger";
+                return RedirectToAction("Product");
+            }
+
+            if (ModelState.IsValid)
+            {
+                var prd = await db.Product.FindAsync(p.Id);
+
+                if (!string.IsNullOrEmpty(prd.Picture))
+                {
+                    if (prd.Title != p.Title)
+                    {
+                        var path = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, prd.Picture);
+
+                        string name = p.Title.ToLower().Replace(' ', '-').Replace('|', '-').Replace('@', '-').Replace('#', '-').Replace('!', '-').Replace('%', '-') + "-" + Path.GetRandomFileName().Substring(0, 3);
+                        string ext = Path.GetExtension(path).ToLower();
+                        var fileName = name + ext;
+                        var newPath = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, fileName);
+
+                        var pathLg = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "lg-" + prd.Picture);
+                        var newPathLg = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "lg-" + fileName);
+
+                        var pathMd = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "md-" + prd.Picture);
+                        var newPathMd = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "md-" + fileName);
+
+                        var pathSm = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "sm-" + prd.Picture);
+                        var newPathSm = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "sm-" + fileName);
+
+                        try
+                        {
+                            System.IO.File.Move(path, newPath);
+                            System.IO.File.Move(pathLg, newPathLg);
+                            System.IO.File.Move(pathMd, newPathMd);
+                            System.IO.File.Move(pathSm, newPathSm);
+
+                            prd.Picture = fileName;
+                            prd.Title = p.Title;
+                            db.Update(prd);
+                            await db.SaveChangesAsync();
+                        }
+                        catch (Exception e)
+                        {
+                            TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message}. Details: {e.InnerException.Message} |danger";
+                            return RedirectToAction("Product");
+                        }
+
+                    }
+                }
+                else
+                {
+                    prd.Title = p.Title;
+                }
+
+                prd.Code = p.Code;
+                prd.IsSpecial = p.IsSpecial;
+                prd.MetaDescription = p.MetaDescription;
+                prd.MetaTitle = p.MetaTitle;
+                prd.Stock = p.Stock;
+                prd.LastUpdate = DateTime.Now;
+                prd.Introduction = p.Introduction;
+                prd.IndexMeta = p.IndexMeta;
+
+                db.Update(prd);
+
+                try
+                {
+                    await db.SaveChangesAsync();
+                    TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+                }
+                catch (DbUpdateException e)
+                {
+                    TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+                }
+            }
+            else
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: خطای اعتبار سنجی فرم رخ داده است؛ لطفا فرم را بررسی کنید. |danger";
+            }
+            return RedirectToAction("Product");
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> GetProductTags(int id)
+        {
+            var currentTags = await db.ProductTag.Where(a => a.ProductId.Equals(id)).Select(a => new GetProductTagsVM { ProductTagId = a.Id, TagId = a.Tag.Id, TagName = a.Tag.Name }).ToListAsync();
+
+            var allTags = await db.Tags.Where(a => a.Type.Equals((byte)TagType.Product) && !currentTags.Select(a => a.TagId).Contains(a.Id)).OrderByDescending(a => a.Id).ToListAsync();
+
+            return Json(new { allTags, currentTags });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> RemoveProductTag(int id)
+        {
+            db.Remove(await db.ProductTag.FindAsync(id));
+            try
+            {
+                await db.SaveChangesAsync();
+                return Json(true);
+            }
+            catch (Exception)
+            {
+                return Json(false);
+            }
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> AddProductTag(int tagId, int productId)
+        {
+            int p = await db.ProductTag.CountAsync(a => a.ProductId.Equals(productId) && a.TagId.Equals(tagId));
+            if (p == 0)
+            {
+                var pt = new ProductTag
+                {
+                    ProductId = productId,
+                    TagId = tagId
+                };
+                db.Add(pt);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    return Json(pt.Id);
+                }
+                catch (Exception)
+                {
+                    return Json(0);
+                }
+            }
+            else
+                return Json(-1);
+        }
+        #endregion
+
+        #region ProductGallery
+        public async Task<IActionResult> ProductGallery(int? id)
+        {
+            if (!id.HasValue)
+            {
+                return NotFound();
+            }
+            var p = await db.Product.FindAsync(id);
+            if (p == null)
+            {
+                return NotFound();
+            }
+            ViewData["prd"] = p;
+            ViewData["url"] = await db.Config.Select(a => a.Domain).FirstAsync();
+            return View(await db.ProductGallery.Where(a => a.ProductId.Equals(id)).AsNoTracking().ToListAsync());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UploadPrdImg(IFormFile prdImg, int prdId)
+        {
+            var validTypes = new string[] { "image/jpeg", "image/png" };
+            if (!validTypes.Contains(prdImg.ContentType))
+            {
+                TempData["msg"] = "فرمت فایل ارسالی مجاز نیست. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
+            if (!Directory.Exists(Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId)))
+                Directory.CreateDirectory(Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId));
+
+            var prd = await db.Product.FindAsync(prdId);
+
+            string name = prd.Title.ToLower().Replace(' ', '-').Replace('|', '-').Replace('@', '-').Replace('#', '-').Replace('!', '-').Replace('%', '-') + "-" + Path.GetRandomFileName().Substring(0, 3);
+            string ext = Path.GetExtension(prdImg.FileName).ToLower();
+            var fileName = name + ext;
+            var path = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, fileName);
+
+            using (var stream = new FileStream(path, FileMode.Create))
+            {
+                await prdImg.CopyToAsync(stream);
+            }
+
+            using (Image img = Image.FromStream(prdImg.OpenReadStream()))
+            {
+                var x = img.Resize(400, 400, true);
+                var pathLg = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, "lg-" + fileName);
+                x.Save(pathLg);
+            }
+
+            using (Image img = Image.FromStream(prdImg.OpenReadStream()))
+            {
+                var x = img.Resize(240, 240, true);
+                var pathMd = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, "md-" + fileName);
+                x.Save(pathMd);
+            }
+
+            using (Image img = Image.FromStream(prdImg.OpenReadStream()))
+            {
+                var x = img.Resize(70, 70, true);
+                var pathSm = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, "sm-" + fileName);
+                x.Save(pathSm);
+            }
+
+            prd.Picture = fileName;
+            db.Update(prd);
+            try
+            {
+                await db.SaveChangesAsync();
+                TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+            }
+            catch (DbUpdateException e)
+            {
+                TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+            }
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> UploadProductGallery(List<IFormFile> images, int prdId)
+        {
+            if (images != null)
+            {
+                if (!Directory.Exists(Path.Combine(_environment.WebRootPath, "img\\gallery\\" + prdId)))
+                    Directory.CreateDirectory(Path.Combine(_environment.WebRootPath, "img\\gallery\\" + prdId));
+
+                foreach (var image in images)
+                {
+                    var fileName = Path.GetRandomFileName() + Path.GetExtension(image.FileName).ToLower();
+                    var path = Path.Combine(_environment.WebRootPath, "img\\gallery\\" + prdId, fileName);
+
+                    using (var stream = new FileStream(path, FileMode.Create))
+                    {
+                        await image.CopyToAsync(stream);
+                    }
+
+                    using (Image img = Image.FromStream(image.OpenReadStream()))
+                    {
+                        var x = img.Resize(70, 70, true);
+                        var pathSm = Path.Combine(_environment.WebRootPath, "img\\gallery\\" + prdId, "sm-" + fileName);
+                        x.Save(pathSm);
+                    }
+
+                    db.Add(new ProductGallery { ImageName = fileName, ProductId = prdId });
+                    try
+                    {
+                        await db.SaveChangesAsync();
+                    }
+                    catch (DbUpdateException)
+                    {
+                        return Json(false);
+                    }
+                }
+                return Json(true);
+            }
+            else
+            {
+                return Json(false);
+            }
+        }
+
+        [HttpPost]
+        public JsonResult RemoveProductPicture(int type, int productId, int picId)
+        {
+            string msg;
+            string status;
+            if (type == 0)
+            {
+                if (Directory.Exists(Path.Combine(_environment.WebRootPath, "img", "product", productId.ToString())))
+                {
+                    try
+                    {
+                        Directory.Delete(Path.Combine(_environment.WebRootPath, "img", "product", productId.ToString()), true);
+                        var p = db.Product.Find(productId);
+                        p.Picture = "";
+                        db.Update(p);
+                        try
+                        {
+                            db.SaveChanges();
+                            msg = "تصویر با موفقیت حذف شد.";
+                            status = "success";
+                        }
+                        catch (DbUpdateException e)
+                        {
+                            msg = "خطای سرور: " + e.Message;
+                            status = "danger";
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        msg = "خطای سرور: " + e.Message;
+                        status = "danger";
+                    }
+                }
+                else
+                {
+                    msg = "تصویر پیدا نشد!";
+                    status = "danger";
+                }
+            }
+            else
+            {
+                var item = db.ProductGallery.Find(picId);
+                var path = Path.Combine(_environment.WebRootPath, "img\\gallery\\" + productId, item.ImageName);
+                if (System.IO.File.Exists(path))
+                {
+                    try
+                    {
+                        System.IO.File.Delete(path);
+                        if (System.IO.File.Exists(Path.Combine(_environment.WebRootPath, "img\\gallery\\" + productId, "sm-" + item.ImageName)))
+                            System.IO.File.Delete(Path.Combine(_environment.WebRootPath, "img\\gallery\\" + productId, "sm-" + item.ImageName));
+
+                        db.Remove(item);
+                        try
+                        {
+                            db.SaveChanges();
+                            msg = "تصویر با موفقیت حذف شد.";
+                            status = "success";
+                        }
+                        catch (DbUpdateException e)
+                        {
+                            msg = "خطای سرور: " + e.Message;
+                            status = "danger";
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        msg = "خطای سرور: " + e.Message;
+                        status = "danger";
+                    }
+                }
+                else
+                {
+                    msg = "تصویر پیدا نشد!";
+                    status = "danger";
+                }
+            }
+            return Json(new { msg, status });
+        }
+        #endregion
+
+        #region MainMenu
+        [HttpGet]
+        [Route("{controller:slugify}/{action:slugify}/{parent?}")]
+        public async Task<IActionResult> MainMenu(int? parent)
+        {
+            if (parent.HasValue && parent.Value > 0)
+            {
+                var parentDetail = await db.MainMenu.AsNoTracking().Where(a => a.Id.Equals(parent.Value)).Select(a => new { a.ParentId, a.Title }).SingleAsync();
+                ViewData["parentOfParent"] = parentDetail.ParentId;
+                ViewData["parentTitle"] = parentDetail.Title;
+                ViewData["parent"] = parent.Value;
+                return View(await db.MainMenu.Where(a => a.ParentId.Equals(parent.Value)).AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+            }
+            else
+            {
+                ViewData["parent"] = 0;
+                return View(await db.MainMenu.Where(a => a.ParentId.Equals(0)).AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+            }
+        }
+
+        [HttpGet]
+        [Route("{controller:slugify}/{action:slugify}/{parent?}")]
+        public IActionResult CreateMainMenu(int? parent)
+        {
+            if (!parent.HasValue)
+                return BadRequest("missing parameter");
+
+            ViewData["parent"] = parent.Value;
+
+            return View("~/Views/Admin/Create/MainMenu.cshtml");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateMainMenu(MainMenu m)
+        {
+            if (ModelState.IsValid)
+            {
+                if (await db.MainMenu.AnyAsync(a => a.ParentId.Equals(m.ParentId) && a.Sort.Equals(m.Sort)))
+                {
+                    TempData["msg"] = $"در سطح فعلی دسته، تریب با شماره {m.Sort} تکراری می باشد. |danger";
+                    return Redirect(Request.Headers["Referer"].ToString());
+                }
+
+                db.Add(m);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    TempData["msg"] = $"عملیات موفقیت آمیز بود. |success";
+                    return RedirectToAction("MainMenu", new { parent = m.ParentId });
+                }
+                catch (DbUpdateException e)
+                {
+                    TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+                }
+            }
+            else
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: خطای اعتبار سنجی فرم رخ داده است؛ لطفا فرم را بررسی کنید. |danger";
+            }
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> EditMainMenu(int id)
+        {
+            return View("~/Views/Admin/Edit/MainMenu.cshtml", await db.MainMenu.FindAsync(id));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditMainMenu(MainMenu m)
+        {
+            if (ModelState.IsValid)
+            {
+                if (await db.MainMenu.AnyAsync(a => a.ParentId.Equals(m.ParentId) && a.Sort.Equals(m.Sort) && !a.Id.Equals(m.Id)))
+                {
+                    TempData["msg"] = $"در سطح فعلی دسته، تریب با شماره {m.Sort} تکراری می باشد. |danger";
+                    return Redirect(Request.Headers["Referer"].ToString());
+                }
+
+                var item = await db.MainMenu.FindAsync(m.Id);
+
+                item.Link = m.Link;
+                item.ParentId = m.ParentId;
+                item.Sort = m.Sort;
+                item.Title = m.Title;
+
+                db.Update(item);
+
+                try
+                {
+                    await db.SaveChangesAsync();
+                    TempData["msg"] = $"عملیات موفقیت آمیز بود. |success";
+                    return RedirectToAction("MainMenu", new { parent = m.ParentId });
+                }
+                catch (DbUpdateException e)
+                {
+                    TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+                }
+            }
+            else
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: خطای اعتبار سنجی فرم رخ داده است؛ لطفا فرم را بررسی کنید. |danger";
+            }
+            return Redirect(Request.Headers["Referer"].ToString());
         }
         #endregion
     }

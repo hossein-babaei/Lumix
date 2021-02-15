@@ -64,5 +64,11 @@
     "inputFiles": [
       "wwwroot/js/admin.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/admin-product.min.js",
+    "inputFiles": [
+      "wwwroot/js/admin-product.js"
+    ]
   }
 ]

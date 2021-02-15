@@ -1,0 +1,143 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<Product>
+
+@{
+    ViewData["pageId"] = 8;
+    int i = 1;
+    if (Model.PageNumber > 1)
+    {
+        i = (Model.PageSize * Model.PageNumber) - (Model.PageSize - 1);
+    }
+    ViewData["Title"] = "مدیریت محصولات";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Scripts{
+    <script src="~/js/admin-product.min.js" asp-append-version="true"></script>
+}
+
+<div class="uk-grid-collapse uk-child-width-1-1@s uk-margin-bottom" uk-grid>
+    <div class="uk-width-auto@m">
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+            <li><span>@ViewData["Title"]</span></li>
+        </ul>
+    </div>
+    <div class="uk-width-expand@m uk-flex uk-flex-left">
+        <a asp-action="CreateProduct" asp-controller="Admin" class="uk-button uk-button-primary">افزودن</a>
+        <a uk-toggle="#search-modal" class="uk-button uk-button-secondary uk-margin-small-right">جستجو</a>
+    </div>
+</div>
+<div id="append" class="box">
+    <div class="uk-overflow-auto">
+        <table class="uk-table uk-table-hover uk-table-divider uk-table-small uk-table-middle">
+            <thead>
+                <tr>
+                    <th>ردیف</th>
+                    <th>کد</th>
+                    <th>تصویر</th>
+                    <th>عنوان</th>
+                    <th>ویژه</th>
+                    <th>کلیک ها</th>
+                    <th width="50">برچسب ها</th>
+                    <th width="50">گالری</th>
+                    <th width="50">ویرایش</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="uk-text-center">
+                        <td>@i</td>
+                        <td>@item.Id</td>
+                        <td>
+                            @if (string.IsNullOrEmpty(item.Picture))
+                            {
+                                <span class="uk-text-danger">ندارد</span>
+                            }
+                            else
+                            {
+                                <img class="uk-border-rounded uk-box-shadow-small" width="50" src="~/img/product/@item.Id/sm-@item.Picture" />
+                            }
+                        </td>
+                        <td class="uk-table-link">
+                            <a asp-action="Product" asp-controller="Home" asp-route-id="@item.Id" target="_blank"><span>@Html.DisplayFor(modelItem => item.Title)</span></a>
+                        </td>
+                        @if (item.IsSpecial)
+                        {
+                            <td class="uk-text-success"><span class="fas fa-check"></span></td>
+                        }
+                        else
+                        {
+                            <td class="uk-text-danger"><span class="fas fa-times"></span></td>
+                        }
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Clicks)
+                        </td>
+                        <td><button onclick="getTags(@item.Id, '@item.Title')" class="uk-button uk-button-primary uk-button-small"><i class="fas fa-tags"></i></button></td>
+                        <td><a asp-action="ProductGallery" asp-route-id="@item.Id" class="uk-button uk-button-primary uk-button-small" target="_blank"><i class="fas fa-image"></i></a></td>
+                        <td><a asp-action="EditProduct" asp-controller="Admin" asp-route-id="@item.Id" class="uk-button uk-button-primary uk-button-small"><i class="far fa-edit"></i></a></td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.PageCount > 1)
+    {
+        <div class="uk-text-center uk-width-1-1 uk-margin-top" dir="ltr">
+            @Html.PagedListPager(Model, page => Url.Action("Product", new { p = page }))
+        </div>
+    }
+</div>
+<div id="tag-modal" uk-modal>
+    <div class="uk-modal-dialog">
+        <div class="uk-modal-header uk-light">
+            <h2 class="uk-modal-title">برچسب های محصول</h2>
+        </div>
+        <div class="uk-modal-body">
+            <div id="currentTags">
+                <h3></h3>
+                <ul class="uk-clearfix"></ul>
+            </div>
+            <input type="hidden" id="prdId" />
+            <div>
+                <label class="uk-form-label">تمامی برچسب ها</label>
+                <select id="allTags" class="uk-select uk-border-rounded" onchange="addTag(this)"></select>
+            </div>
+        </div>
+        <div class="uk-modal-footer uk-text-center">
+            <button class="uk-button uk-button-danger uk-modal-close" type="button">بازگشت</button>
+        </div>
+    </div>
+</div>
+<div id="search-modal" uk-modal>
+    <div class="uk-modal-dialog">
+        <div class="uk-modal-header uk-light">
+            <h2 class="uk-modal-title">جستجوی محصول</h2>
+        </div>
+        <div class="uk-modal-body">
+            <form class="uk-grid-small uk-child-width-1-1" uk-grid>
+                <div>
+                    <label class="uk-form-label">فیلتر بر اساس</label>
+                    <select name="filterBy" class="uk-select uk-border-rounded" onchange="filterSwitch(this)">
+                        <option value="0" selected="selected">لطفا یکی از گزینه ها را انتخاب کنید...</option>
+                        <option value="name">نام محصول</option>
+                        <option value="code">کد محصول</option>
+                        <option value="tag">تگ ها</option>
+                        <option value="tag">محصولات ویژه</option>
+                    </select>
+                </div>
+                <div id="append-filter"></div>
+                <div class="uk-text-center">
+                    <a asp-action="Product" asp-controller="Admin" class="uk-button uk-button-text">ریست کردن نتایج</a>
+                </div>
+            </form>
+        </div>
+        <div class="uk-modal-footer uk-text-center">
+            <button class="uk-button uk-button-primary" onclick="filter()">جستجو</button>
+            <button class="uk-button uk-button-danger uk-modal-close" type="button">بازگشت</button>
+        </div>
+    </div>
+</div>

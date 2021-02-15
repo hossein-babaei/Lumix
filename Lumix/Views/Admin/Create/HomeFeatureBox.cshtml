@@ -1,0 +1,66 @@
+﻿@model HomeFeatureBox
+
+<div id="create-modal" uk-modal="bg-close: false">
+    <div class="uk-modal-dialog">
+        <div class="uk-modal-header uk-light">
+            <h2 class="uk-modal-title">افزودن جدید</h2>
+        </div>
+        <div class="uk-modal-body">
+            <form id="create-form" asp-action="HomeFeatureBox" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="uk-text-danger"></div>
+                <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+                    <div>
+                        <label asp-for="Title" class="uk-form-label"></label>
+                        <input asp-for="Title" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="Title" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="TagType" class="uk-form-label"></label>
+                        <select asp-for="TagType" class="uk-select uk-border-rounded">
+                            <option value="@((byte)HeadingTagType.h2)">
+                                هدینگ 2 (H2)
+                            </option>
+
+                            <option value="@((byte)HeadingTagType.h3)">
+                                هدینگ 3 (H3)
+                            </option>
+
+                            <option value="@((byte)HeadingTagType.h4)">
+                                هدینگ 4 (H4)
+                            </option>
+
+                            <option value="@((byte)HeadingTagType.h5)">
+                                هدینگ 5 (H5)
+                            </option>
+
+                            <option value="@((byte)HeadingTagType.h6)">
+                                هدینگ 6 (H6)
+                            </option>
+                        </select>
+                        <span asp-validation-for="TagType" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Sort" class="uk-form-label"></label>
+                        <input asp-for="Sort" class="uk-input uk-border-rounded" dir="ltr" />
+                        <span asp-validation-for="Sort" class="uk-text-danger"></span>
+                    </div>
+                    <div class="uk-width-1-1 uk-text-center">
+                        <div class="uk-margin-top">
+                            <label class="uk-form-label">آیکون</label>
+                            <div uk-form-custom="target: true">
+                                <a class="uk-form-icon uk-form-icon-flip" href="" uk-icon="icon: image"></a>
+                                <input name="image" accept=".svg" type="file" data-val="true" data-val-required="یک آیکون انتخاب کنید." id="image" aria-describedby="image-error" aria-invalid="true">
+                                <input class="uk-input uk-form-width-large uk-form-small" type="text" placeholder="انتخاب کنید ..." disabled>
+                            </div>
+                        </div>
+                        <span class="uk-text-danger field-validation-error" data-valmsg-for="image" data-valmsg-replace="true"></span>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="uk-modal-footer uk-text-center">
+            <button class="uk-button uk-button-primary" type="button" onclick="submitForm('#create-form')">ثبت اطلاعات</button>
+            <button class="uk-button uk-button-danger uk-modal-close" type="button">بازگشت</button>
+        </div>
+    </div>
+</div>
