@@ -1,9 +1,123 @@
-﻿
+﻿@model AdminDashboardVM
+
 @{
     ViewData["pageId"] = 1;
     ViewData["Title"] = "داشبورد";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h1>Index</h1>
+<style>
+    .cursor {
+        cursor: default;
+    }
 
+    .uk-card.uk-border-rounded {
+        overflow: hidden
+    }
+
+    .uk-card-header {
+        padding: 15px 25px;
+    }
+
+        .uk-card-header h3 {
+            font-size: 20px;
+        }
+
+    .uk-card-body a {
+        color: inherit;
+    }
+</style>
+<ul class="uk-breadcrumb">
+    <li><a asp-action="Index" asp-controller="Admin">داشبورد</a></li>
+    <li><span>مشاهده داشبورد</span></li>
+</ul>
+<div class="uk-grid-medium uk-child-width-1-1 uk-child-width-3-5@m uk-flex-center" uk-grid>
+    <div>
+        <div class="uk-card uk-card-default uk-border-rounded">
+            <div class="uk-card-header" style="background-color:#fff">
+                <div class="uk-grid-medium uk-flex-middle" uk-grid>
+                    <div class="uk-width-expand">
+                        <h3 class="uk-card-title uk-margin-remove-bottom">اطلاعات کلی</h3>
+                    </div>
+                    <div class="uk-width-auto">
+                        <img width="40" height="40" src="~/img/process.svg" />
+                    </div>
+                </div>
+            </div>
+            <div class="uk-card-body uk-padding-small">
+                <div class="sm">
+                    <a asp-action="Users" asp-controller="Admin" class="uk-grid-small cursor" uk-grid>
+                        <div class="uk-width-expand" uk-leader>کاربران</div>
+                        <div>@Model.Users</div>
+                    </a>
+                    <a asp-action="Contact" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>تماس جدید</div>
+                        <div class="md">@Model.UnreadContact</div>
+                    </a>
+                    <a asp-action="Contact" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>تعداد کل تماس های دریافتی</div>
+                        <div class="md">@Model.TotalContact</div>
+                    </a>
+                    <a class="uk-grid-small cursor" uk-grid>
+                        <div class="uk-width-expand" uk-leader>آدرس اینترنتی شما</div>
+                        <div>@Model.Ip</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div class="uk-card uk-card-default uk-border-rounded">
+            <div class="uk-card-header" style="background-color:#fff">
+                <div class="uk-grid-medium uk-flex-middle" uk-grid>
+                    <div class="uk-width-expand">
+                        <h3 class="uk-card-title uk-margin-remove-bottom">محتوا</h3>
+                    </div>
+                    <div class="uk-width-auto">
+                        <img width="40" height="40" src="~/img/content.svg" />
+                    </div>
+                </div>
+            </div>
+            <div class="uk-card-body uk-padding-small">
+                <div class="sm">
+                    <a asp-action="Blog" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>پست های وبلاگ</div>
+                        <div class="md">@Model.BlogPosts</div>
+                    </a>
+                    <a asp-action="Blog" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>بازدید های وبلاگ</div>
+                        <div class="md">@Model.BlogPostsTotalView</div>
+                    </a>
+                    <a asp-action="Product" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>محصولات</div>
+                        <div class="md">@Model.Products</div>
+                    </a>
+                    <a asp-action="Product" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>محصولات ویژه</div>
+                        <div class="md">@Model.SpecialProducts</div>
+                    </a>
+                    <a asp-action="Product" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>محصولات ناموجود</div>
+                        <div class="md">@Model.ProductsStockNeeded</div>
+                    </a>
+                    <a asp-action="Tag" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>تگ ها</div>
+                        <div class="md">@Model.TotalTags</div>
+                    </a>
+                    <a asp-action="Tag" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>تگ های وبلاگ</div>
+                        <div class="md">@Model.BlogTags</div>
+                    </a>
+                    <a asp-action="Tag" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>تگ های محصولات</div>
+                        <div class="md">@Model.ProductTags</div>
+                    </a>
+                    <a asp-action="Gallery" asp-controller="Admin" class="uk-grid-small" uk-grid>
+                        <div class="uk-width-expand" uk-leader>فایل های آپلودی</div>
+                        <div class="md">@Model.UploadedFiles</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

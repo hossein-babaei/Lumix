@@ -8,11 +8,13 @@ namespace Lumix.Data
         public int Id { get; set; }
 
         [Display(Name = "عنوان")]
+        [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
         [StringLength(256, MinimumLength = 2, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Title { get; set; }
 
         [Display(Name = "پیوند")]
-        public string Link { get; set; }
+        [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
+        public string Link { get; set; } = "#";
 
         [Display(Name = "والد")]
         [Required(ErrorMessage = "پر کردن {0} الزامی است.")]

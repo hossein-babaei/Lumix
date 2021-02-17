@@ -11,6 +11,25 @@
     }
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
+@section Scripts{
+    <script>
+        function edit(id) {
+            preloader();
+            $.get('@Url.Action("EditMainMenu")', { 'id': id }, function (r) {
+                $('#edit-modal').html(r);
+                UIkit.modal('#edit-modal').show();
+            }, 'html').then(function () {
+                setTimeout(function () {
+                    preloader();
+                }, 200);
+            })
+        }
+        function remove(id) {
+            $('#delete-modal input').val(id);
+            UIkit.modal('#delete-modal').show();
+        }
+    </script>
+}
 <div class="uk-grid-collapse uk-child-width-1-1@s uk-margin-bottom" uk-grid>
     <div class="uk-width-auto@m">
         <ul class="uk-breadcrumb">
@@ -27,10 +46,10 @@
         </ul>
     </div>
     <div class="uk-width-expand@m uk-flex uk-flex-left">
-        <a class="uk-button uk-button-primary" asp-action="CreateCategory" asp-route-parent="@parent">افزودن</a>
+        <button class="uk-button uk-button-primary" uk-toggle="#create-modal">افزودن</button>
         @if (parent > 0)
         {
-            <a asp-action="Category" asp-controller="Admin" asp-route-parent="@parentOfParent" class="uk-button uk-button-secondary uk-margin-small-right">بازگشت</a>
+            <a asp-action="MainMenu" asp-controller="Admin" asp-route-parent="@parentOfParent" class="uk-button uk-button-secondary uk-margin-small-right">بازگشت</a>
         }
     </div>
 </div>
@@ -46,6 +65,7 @@
                         <th>@Html.DisplayNameFor(model => model.Link)</th>
                         <th width="60">زیر دسته</th>
                         <th width="60">ویرایش</th>
+                        <th width="60">حذف</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -58,9 +78,10 @@
                             <td>
                                 @Html.DisplayFor(modelItem => item.Title)
                             </td>
-                            <td><a href="@item.Link" class="uk-button uk-button-primary uk-button-small"><i class="far fa-eye"></i></a></td>
-                            <td><a asp-action="Category" asp-controller="Admin" asp-route-parent="@item.Id" class="uk-button uk-button-primary uk-button-small"><i class="fas fa-code-branch"></i></a></td>
-                            <td><a asp-action="EditCategory" asp-route-id="@item.Id" class="uk-button uk-button-primary uk-button-small"><i class="far fa-edit"></i></a></td>
+                            <td><a href="@item.Link" class="uk-button uk-button-primary uk-button-small" target="_blank"><i class="far fa-eye"></i></a></td>
+                            <td><a asp-action="MainMenu" asp-controller="Admin" asp-route-parent="@item.Id" class="uk-button uk-button-primary uk-button-small"><i class="fas fa-code-branch"></i></a></td>
+                            <td><a onclick="edit(@item.Id)" class="uk-button uk-button-primary uk-button-small"><i class="far fa-edit"></i></a></td>
+                            <td><a onclick="remove(@item.Id)" class="uk-button uk-button-primary uk-button-small"><i class="fas fa-trash"></i></a></td>
                         </tr>
                     }
                 </tbody>
@@ -78,4 +99,19 @@
             </div>
         </div>
     }
+</div>
+<div id="edit-modal" uk-modal="bg-close: false"></div>
+<partial name="~/Views/Admin/Create/MainMenu.cshtml" view-data="ViewData" model="@(new MainMenu())" />
+<div id="delete-modal" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-text-center uk-margin-auto-vertical">
+        <form id="delete-form" method="post" asp-action="DeleteMainMenu" asp-controller="Admin">
+            <input type="hidden" name="id" />
+            <h3>آیا از حذف این مورد اطمینان دارید؟</h3>
+            <p class="uk-text-danger uk-text-bold">هشدار! این عملیات قابل بازگشت نیست</p>
+            <div class="uk-modal-footer uk-text-center">
+                <button class="uk-button uk-button-primary" onclick="$('#delete-form').submit()" type="button">بلی</button>
+                <button class="uk-button uk-button-danger uk-modal-close" type="button">خیر</button>
+            </div>
+        </form>
+    </div>
 </div>

@@ -4,6 +4,23 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Lumix.Models
 {
+    public class AdminDashboardVM
+    {
+        public string Ip { get; set; }
+        public int Users { get; set; }
+        public int UnreadContact { get; set; }
+        public int TotalContact { get; set; }
+        public int BlogPosts { get; set; }
+        public int BlogPostsTotalView { get; set; }
+        public int UploadedFiles { get; set; }
+        public int Products { get; set; }
+        public int SpecialProducts { get; set; }
+        public int ProductsStockNeeded { get; set; }
+        public int TotalTags { get; set; }
+        public int ProductTags { get; set; }
+        public int BlogTags { get; set; }
+    }
+
     public class AdminBlogVM
     {
         [Display(Name = "عنوان")]

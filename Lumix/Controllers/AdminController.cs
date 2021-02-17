@@ -25,6 +25,7 @@ namespace Lumix.Controllers
         private readonly ApplicationDbContext db;
         private readonly ILinkTools _linkTools;
         private readonly IWebHostEnvironment _environment;
+        private readonly IHttpContextAccessor _httpContext;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly UserManager<ApplicationUser> _userManager;
 
@@ -32,19 +33,42 @@ namespace Lumix.Controllers
             ApplicationDbContext context,
             ILinkTools linkTools,
             IWebHostEnvironment environment,
+            IHttpContextAccessor httpContext,
             RoleManager<IdentityRole> roleManager,
             UserManager<ApplicationUser> userManager)
         {
             db = context;
             _linkTools = linkTools;
             _environment = environment;
+            _httpContext = httpContext;
             _roleManager = roleManager;
             _userManager = userManager;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var tags = db.Tags.AsNoTracking().AsQueryable();
+            var blog = db.Blog.AsNoTracking().AsQueryable();
+            var products = db.Product.AsNoTracking().AsQueryable();
+            var contact = db.ContactUs.AsNoTracking().AsQueryable();
+
+            var model = new AdminDashboardVM
+            {
+                Ip = _httpContext.HttpContext?.Connection?.RemoteIpAddress?.ToString(),
+                Users = await _userManager.Users.AsNoTracking().CountAsync(),
+                TotalContact = await contact.CountAsync(),
+                UnreadContact = await contact.CountAsync(a => !a.IsRead),
+                BlogPosts = await blog.CountAsync(),
+                BlogPostsTotalView = await blog.SumAsync(a => a.Clicks),
+                UploadedFiles = await db.UploadedFiles.AsNoTracking().CountAsync(),
+                BlogTags = await tags.CountAsync(a => a.Type.Equals((byte)TagType.Blog)),
+                ProductTags = await tags.CountAsync(a => a.Type.Equals((byte)TagType.Product)),
+                TotalTags = await tags.CountAsync(),
+                Products = await products.CountAsync(),
+                SpecialProducts = await products.CountAsync(a => a.IsSpecial),
+                ProductsStockNeeded = await products.CountAsync(a => !a.Stock)
+            };
+            return View(model);
         }
 
         [Route("{controller:slugify}/{action:slugify}/{color}")]
@@ -2655,7 +2679,6 @@ namespace Lumix.Controllers
                 {
                     await db.SaveChangesAsync();
                     TempData["msg"] = $"عملیات موفقیت آمیز بود. |success";
-                    return RedirectToAction("MainMenu", new { parent = m.ParentId });
                 }
                 catch (DbUpdateException e)
                 {
@@ -2672,7 +2695,7 @@ namespace Lumix.Controllers
         [HttpGet]
         public async Task<IActionResult> EditMainMenu(int id)
         {
-            return View("~/Views/Admin/Edit/MainMenu.cshtml", await db.MainMenu.FindAsync(id));
+            return PartialView("~/Views/Admin/Edit/MainMenu.cshtml", await db.MainMenu.FindAsync(id));
         }
 
         [HttpPost]
@@ -2699,7 +2722,6 @@ namespace Lumix.Controllers
                 {
                     await db.SaveChangesAsync();
                     TempData["msg"] = $"عملیات موفقیت آمیز بود. |success";
-                    return RedirectToAction("MainMenu", new { parent = m.ParentId });
                 }
                 catch (DbUpdateException e)
                 {
@@ -2709,6 +2731,43 @@ namespace Lumix.Controllers
             else
             {
                 TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: خطای اعتبار سنجی فرم رخ داده است؛ لطفا فرم را بررسی کنید. |danger";
+            }
+            return Redirect(Request.Headers["Referer"].ToString());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteMainMenu(int id)
+        {
+            var item = await db.MainMenu.FindAsync(id);
+            if (item == null) return NotFound();
+            db.Remove(item);
+
+            var childs = await db.MainMenu.Where(a => a.ParentId.Equals(item.Id)).ToListAsync();
+            int count = childs.Count();
+            while (count > 0)
+            {
+                foreach (var child in await childs.ToListAsync())
+                {
+                    db.Remove(child);
+                    childs.Remove(child);
+                    count--;
+                    var itemChilds = await db.MainMenu.Where(a => a.ParentId.Equals(child.Id)).ToListAsync();
+                    if (itemChilds != null)
+                    {
+                        childs.AddRange(itemChilds);
+                        count += itemChilds.Count;
+                    }
+                }
+            }
+
+            try
+            {
+                await db.SaveChangesAsync();
+                TempData["msg"] = $"عملیات موفقیت آمیز بود. |success";
+            }
+            catch (DbUpdateException e)
+            {
+                TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
             }
             return Redirect(Request.Headers["Referer"].ToString());
         }
