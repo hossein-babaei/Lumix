@@ -1,0 +1,53 @@
+﻿@model List<MainMenu>
+
+@{
+    var firstLevels = Model.Where(a => a.ParentId.Equals(0)).OrderBy(a => a.Sort);
+}
+
+<div class="uk-offcanvas-bar uk-light">
+    <ul class="uk-nav uk-nav-primary uk-nav-parent-icon" data-uk-nav>
+
+        @foreach (var firstLevel in firstLevels)
+        {
+            var secondLevels = Model.Where(a => a.ParentId.Equals(firstLevel.Id)).OrderBy(a => a.Sort);
+
+            <li @if (secondLevels.Any()) { <text> class="uk-parent" </text> }>
+
+                <a href="@firstLevel.Link">@firstLevel.Title</a>
+
+                @if (secondLevels.Any())
+                {
+                    <ul class="uk-nav-sub">
+
+                        @foreach (var secondlevel in secondLevels)
+                        {
+                            var thirdLevels = Model.Where(a => a.ParentId.Equals(secondlevel.Id)).OrderBy(a => a.Sort);
+                            <li class="uk-margin-small-top">
+                                @if (thirdLevels.Any())
+                                {
+                                    <i data-uk-icon="icon: triangle-down; ratio: 0.9"></i>
+                                    <a href="@secondlevel.Link" class="uk-display-inline-block lg">@secondlevel.Title</a>
+                                    <ul>
+                                        @foreach (var child in thirdLevels)
+                                        {
+                                            <li>
+                                                <i data-uk-icon="icon: triangle-right; ratio: 0.9"></i>
+                                                <a href="@child.Link" class="uk-display-inline-block sm">@child.Title</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <i data-uk-icon="icon: triangle-right; ratio: 0.9"></i>
+                                    <a href="@secondlevel.Link" class="uk-display-inline-block lg">@secondlevel.Title</a>
+                                }
+                            </li>
+                        }
+
+                    </ul>
+                }
+            </li>
+        }
+    </ul>
+</div>

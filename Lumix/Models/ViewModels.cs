@@ -4,6 +4,26 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Lumix.Models
 {
+    public class FooterVM
+    {
+        public string SiteName { get; set; }
+        public string Tel { get; set; }
+        public string Tel2 { get; set; }
+        public string Mobile { get; set; }
+        public string Mobile2 { get; set; }
+        public string Email { get; set; }
+        public string PostalCode { get; set; }
+        public string Address { get; set; }
+        public string Aparat { get; set; }
+        public string Instagram { get; set; }
+        public string Telegram { get; set; }
+        public string Facebook { get; set; }
+        public string Twitter { get; set; }
+        public string Google { get; set; }
+        public string Youtube { get; set; }
+        public string Whatsapp { get; set; }
+    }
+
     public class AdminDashboardVM
     {
         public string Ip { get; set; }

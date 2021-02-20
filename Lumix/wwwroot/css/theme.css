@@ -210,14 +210,125 @@ img[data-src][src*='data:image'] {
     border-radius: 10px
 }
 
+#header-search input {
+    font-family: iranyekan-fanum;
+    height: 42px;
+    position: relative;
+    display: inline-block;
+    line-height: 22px;
+    padding: 10px 20px 10px 78px;
+    width: 100%;
+    min-height: 42px;
+    background-color: #f7f7f7;
+    color: #000;
+    outline: 0;
+    max-width: 100%;
+    border: 1px solid #ddd;
+}
+
+#header-search button {
+    position: absolute;
+    left: 0;
+    background: #bba99d;
+    color: #fff;
+    width: 58px;
+    height: 42px;
+    line-height: 42px;
+    text-align: center;
+}
+
+#desktop-logo {
+    max-width: 300px;
+    padding: 15px 0;
+    margin-left: 150px
+}
+
+footer{
+    background: #222;
+}
+
+#footer-cnt{
+    padding: 60px 0
+}
+
+footer .bottom {
+    background: #000;
+    padding: 15px 0
+}
+
+    footer .bottom * {
+        color: #ccc
+    }
+
+#parsmvc-logo{
+    max-width: 65px
+}
+
+footer .uk-nav-header {
+    color: #fff !important;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #474747
+}
+
 @media(min-width:960px) {
-    
+    .uk-navbar-nav > li > a {
+        color: #ddd;
+        min-height: 90px
+    }
+
+    .uk-navbar-nav > li:hover > a {
+        color: #fff;
+    }
+
+    #desk-menu > li > a {
+        padding: 0 17px
+    }
+
+    .uk-navbar-dropdown-nav > li:hover > a {
+        color: #bba99d
+    }
+
+    .uk-navbar-dropdown {
+        border-radius: 5px;
+        padding: 10px 15px;
+        border-top: 2px solid #bba99d
+    }
+
+    .menu-chevron {
+        color: #fff;
+        margin-right: 5px
+    }
 }
 
 @media(max-width:960px) {
-    
+    .uk-navbar-nav > li > a, .uk-navbar-item, .uk-navbar-toggle {
+        padding: 0 10px;
+    }
+
+    header .uk-logo img {
+        max-width: 150px
+    }
+
+    #menu-btn, #search-sm-btn {
+        color: #ddd;
+    }
+
+        #menu-btn:hover, #search-sm-btn:hover {
+            color: #fff;
+        }
+
+        #menu-btn span, #search-sm-btn span {
+            display: inline-block;
+            padding: 10px;
+            background: #bba99d;
+            cursor: pointer
+        }
+
+    #offcanvas .uk-nav > li > a {
+        padding: 10px 0;
+    }
 }
 
 @media(max-width:640px) {
-    
 }

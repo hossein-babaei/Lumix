@@ -1,0 +1,51 @@
+﻿@model List<MainMenu>
+
+@{
+    var firstLevels = Model.Where(a => a.ParentId.Equals(0)).OrderBy(a => a.Sort);
+}
+
+@foreach (var firstLevel in firstLevels)
+{
+    var secondLevels = Model.Where(a => a.ParentId.Equals(firstLevel.Id)).OrderBy(a => a.Sort);
+
+    <li>
+        <a href="@firstLevel.Link">
+            <span>@firstLevel.Title</span>
+            @if (secondLevels.Any())
+            {
+                <span class="menu-chevron" data-uk-icon="icon:chevron-down; ratio: 0.75"></span>
+            }
+        </a>
+    </li>
+
+    @if (secondLevels.Any())
+    {
+        <div class="uk-navbar-dropdown second-level" data-uk-dropdown="offset: -10; animation: uk-animation-slide-top-small; duration: 300; delay-hide: 600">
+            <ul class="uk-nav uk-navbar-dropdown-nav">
+                @foreach (var secondlevel in secondLevels)
+                {
+                    var thirdLevels = Model.Where(a => a.ParentId.Equals(secondlevel.Id)).OrderBy(a => a.Sort);
+                    <li>
+                        @if (thirdLevels.Any())
+                        {
+                            <a href="@secondlevel.Link">@secondlevel.Title</a>
+
+                            <div class="uk-navbar-dropdown third-level" data-uk-dropdown="animation: uk-animation-slide-top-small; duration: 300; delay-hide: 400; offset: 10; pos: left-center">
+                                <ul class="uk-nav uk-navbar-dropdown-nav">
+                                    @foreach (var thirdLevel in thirdLevels)
+                                    {
+                                        <li><a href="@thirdLevel.Link">@thirdLevel.Title</a></li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a href="@secondlevel.Link">@secondlevel.Title</a>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}
