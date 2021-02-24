@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Lumix.Data
 {
+    [Index(nameof(Code), IsUnique = true)]
     public class Product
     {
         [Key]

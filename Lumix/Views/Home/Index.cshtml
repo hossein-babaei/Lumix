@@ -1,12 +1,87 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeVM
+
+@section Meta{
+    <title>@Model.Title</title>
+    <meta name="description" content="@Model.Description" />
+    <link rel="canonical" href="@Model.Domain" />
 }
 
-@section Meta{ 
-    <title>خانه</title>
+@section Links{
+    <link href="~/lib/swiper/css/swiper.min.css" rel="stylesheet" />
+    <script src="~/lib/swiper/js/swiper.min.js"></script>
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@section Scripts{
+    <script src="~/js/home.min.js" asp-append-version="true"></script>
+}
+
+<div id="main-slider" class="swiper-container uk-box-shadow-small">
+    <div class="swiper-wrapper">
+        @if (Model.Slides.Any())
+        {
+            foreach (var item in Model.Slides)
+            {
+                <div class="swiper-slide">
+
+                    <div class="slider-overlay uk-visible@s">
+                        <div class="uk-container">
+                            <h2>@item.Title</h2>
+                            <p class="uk-margin-remove">@item.Description</p>
+                            <a class="uk-button uk-button-secondary uk-margin-medium-top" href="@item.Link">@item.ButtonText</a>
+                        </div>
+                    </div>
+
+                    <div class="uk-position-center uk-position-small uk-text-center uk-hidden@s">
+                        <a href="@item.Link">@item.Title</a>
+                    </div>
+
+                    <canvas class="lg-canvas" width="1280" height="720"></canvas>
+                    <canvas class="sm-canvas" width="425" height="600"></canvas>
+                    <picture>
+                        <source media="(max-width: 425px)" srcset="/img/slider/@item.ImageSm">
+                        <source media="(min-width: 426px)" srcset="/img/slider/@item.Image">
+                        <img src="/img/slider/@item.Image" alt="@item.Title" data-uk-cover>
+                    </picture>
+                </div>
+            }
+        }
+        else
+        {
+            for (int i = 1; i < 4; i++)
+            {
+                <div class="swiper-slide">
+
+                    <div class="slider-overlay uk-visible@s">
+                        <div class="uk-container">
+                            <h2>عنوان اسلاید</h2>
+                            <p class="uk-margin-remove">توضیحات بیشتر در مورد اسلاید @i</p>
+                            <a class="uk-button uk-button-secondary uk-margin-medium-top" href="#">اطلاعات بیشتر</a>
+                        </div>
+                    </div>
+
+                    <div class="uk-position-center uk-position-small uk-text-center uk-hidden@s">
+                        <a href="#">عنوان اسلاید @i</a>
+                    </div>
+
+                    <canvas class="lg-canvas" width="1280" height="720"></canvas>
+                    <canvas class="sm-canvas" width="425" height="620"></canvas>
+                    <picture>
+                        <source media="(max-width: 425px)" srcset="/img/mock/slider (@i).jpg">
+                        <source media="(min-width: 426px)" srcset="/img/mock/slider (@i).jpg">
+                        <img src="/img/mock/slider (@i).jpg" alt="alternative text" data-uk-cover>
+                    </picture>
+                </div>
+            }
+        }
+
+        <div role="button" class="hb-swiper-next slider-btn uk-visible@s">
+            <span data-uk-icon="icon: chevron-left; ratio: 1.2"></span>
+        </div>
+        <div role="button" class="hb-swiper-prev slider-btn uk-visible@s">
+            <span data-uk-icon="icon: chevron-right; ratio: 1.2"></span>
+        </div>
+
+
+        <div class="swiper-pagination uk-display-inline-block"></div>
+    </div>
 </div>

@@ -70,5 +70,11 @@
     "inputFiles": [
       "wwwroot/js/admin-product.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/home.min.js",
+    "inputFiles": [
+      "wwwroot/js/home.js"
+    ]
   }
 ]

@@ -165,6 +165,10 @@ img[data-src][src*='data:image'] {
     color: #bba99d
 }
 
+.uk-button-secondary:hover{
+    background: #bba99d
+}
+
 .uk-lightbox {
     background: rgba(255,255,255,0.95);
 }
@@ -192,6 +196,10 @@ img[data-src][src*='data:image'] {
 
 .uk-lightbox-toolbar-icon {
     color: rgba(255, 0, 0, 0.8);
+}
+
+.uk-background-secondary {
+    background: #171616
 }
 
 .main-color {
@@ -243,11 +251,11 @@ img[data-src][src*='data:image'] {
     margin-left: 150px
 }
 
-footer{
-    background: #222;
+footer {
+    background: #171616;
 }
 
-#footer-cnt{
+#footer-cnt {
     padding: 60px 0
 }
 
@@ -260,15 +268,116 @@ footer .bottom {
         color: #ccc
     }
 
-#parsmvc-logo{
+#parsmvc-logo {
     max-width: 65px
 }
 
 footer .uk-nav-header {
     color: #fff !important;
     padding-bottom: 15px;
-    margin-bottom: 15px;
+    margin-bottom: 25px !important;
     border-bottom: 1px solid #474747
+}
+
+.footer-icons {
+    display: inline-block;
+    width: 42px;
+    height: 42px;
+    text-align: center;
+    line-height: 42px;
+    background-color: #313131;
+    color: #fff
+}
+
+.icon-nav li {
+    margin-bottom: 20px
+}
+
+.icon-nav a, .icon-nav p {
+    color: #b6b6b6;
+    font-size: 0.95rem
+}
+
+.icon-nav p {
+    margin: 0 0 7px 0
+}
+
+footer .custom-icon {
+    line-height: 17px
+}
+
+#main-slider .slider-btn {
+    position: absolute;
+    bottom: 50%;
+    text-align: center;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    color: #fff;
+    line-height: 50px;
+    z-index:10;
+    background-color: rgba(0,0,0,.2);
+    -webkit-transition: all .45s ease-in-out;
+    -moz-transition: all .45s ease-in-out;
+    -o-transition: all .45s ease-in-out;
+    -ms-transition: all .45s ease-in-out;
+    transition: all .45s ease-in-out;
+}
+
+.slider-btn.hb-swiper-next {
+    right: 0;
+}
+
+.slider-btn.hb-swiper-prev {
+    left: 0;
+}
+
+#main-slider .swiper-pagination{
+    position: absolute;
+    bottom: 5%;
+    text-align:center;
+    width: 100%
+}
+
+#main-slider .swiper-pagination-bullet {
+    width: 30px;
+    height: 3px;
+    border-radius: 0;
+    background: #000;
+    color: #000;
+    margin: 0 5px;
+    opacity:1
+}
+
+.swiper-pagination-bullet-active {
+    background: #bba99d !important;
+    color: #bba99d !important
+}
+
+.slider-overlay {
+    z-index: 10;
+    position: absolute;
+    width: 100%;
+    bottom: 45%;
+}
+
+.slider-overlay h2 {
+    font-weight: bold;
+    margin-bottom: 15px
+}
+
+    .slider-overlay p {
+        color: #333
+    }
+
+#main-slider .uk-position-center{
+    z-index: 10
+}
+
+#main-slider .uk-position-center a {
+    color: #171616;
+    font-weight: bold;
+    font-size: 1.2rem
 }
 
 @media(min-width:960px) {
@@ -331,4 +440,25 @@ footer .uk-nav-header {
 }
 
 @media(max-width:640px) {
+}
+
+
+@media(min-width:425px) {
+    .lg-canvas {
+        display: block
+    }
+
+    .sm-canvas {
+        display: none
+    }
+}
+
+@media(max-width:425px) {
+    .lg-canvas {
+        display: none
+    }
+
+    .sm-canvas {
+        display: block
+    }
 }

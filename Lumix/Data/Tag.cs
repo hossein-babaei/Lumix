@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Lumix.Data
 {
+    [Index(nameof(UniqueName), IsUnique = true)]
     public class Tag
     {
         [Key]

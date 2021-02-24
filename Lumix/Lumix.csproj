@@ -7,6 +7,11 @@
 
   <ItemGroup>
     <Content Remove="bundleconfig.json" />
+    <Content Remove="wwwroot\js\home.min.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\js\home.min.js" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,6 +31,7 @@
 
   <ItemGroup>
     <None Include="bundleconfig.json" />
+    <None Include="wwwroot\js\home.min.js" />
   </ItemGroup>
 
 </Project>

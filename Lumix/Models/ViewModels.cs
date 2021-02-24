@@ -1,9 +1,33 @@
-﻿using System;
+﻿using Lumix.Data;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Lumix.Models
 {
+    public class HomeVM
+    {
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string Domain { get; set; }
+        public List<Blog> Posts { get; set; }
+        public List<MainSlider> Slides { get; set; }
+        public List<UsersFeedback> Feedbacks { get; set; }
+        public List<HomeFeatureBox> HomeFeatureBoxes { get; set; }
+        public List<HomeCategoryBox> HomeCategoryBoxes { get; set; }
+        public List<ProductShowcaseVM> SpecialProducts { get; set; }
+        public List<ProductShowcaseVM> PopularProducts { get; set; }
+    }
+
+    public class ProductShowcaseVM
+    {
+        public int Id { get; set; }
+        public string Code { get; set; }
+        public string Title { get; set; }
+        public string Picture { get; set; }
+        public bool Stock { get; set; }
+    }
+
     public class FooterVM
     {
         public string SiteName { get; set; }

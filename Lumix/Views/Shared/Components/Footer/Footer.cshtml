@@ -3,37 +3,103 @@
 <div class="uk-container">
 
     <div id="footer-cnt">
-        <div class="uk-grid-medium uk-child-width-1-1 uk-child-width-1-3@m" data-uk-grid data-uk-scrollspy="cls: uk-animation-slide-top; target: .uk-nav; delay: 150">
+        <div class="uk-grid-medium uk-child-width-1-1 uk-child-width-1-3@m" data-uk-grid data-uk-scrollspy="cls: uk-animation-slide-bottom-small; target: .uk-nav; delay: 200">
             <div>
                 <ul class="uk-nav uk-nav-default uk-text-light md">
                     <li class="uk-nav-header lg">دسترسی سریع</li>
-                    <li><a asp-action="Blog" asp-controller="Home">بلاگ</a></li>
-                    <li><a asp-action="Catalog" asp-controller="Home">محصولات</a></li>
-                    <li><a asp-action="About" asp-controller="Home">درباره ما</a></li>
-                    <li><a asp-action="contact" asp-controller="home">تماس با ما</a></li>
+                    <li><a asp-action="Blog" asp-controller="Home"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>بلاگ</a></li>
+                    <li><a asp-action="Catalog" asp-controller="Home"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>محصولات</a></li>
+                    <li><a asp-action="About" asp-controller="Home"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>درباره ما</a></li>
+                    <li><a asp-action="contact" asp-controller="home"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>تماس با ما</a></li>
                 </ul>
             </div>
             <div>
                 <ul class="uk-nav uk-nav-default uk-text-light md">
                     <li class="uk-nav-header lg">لینک های مفید</li>
-                    <li><a href="#">لینک 1</a></li>
-                    <li><a href="#">لینک 2</a></li>
-                    <li><a href="#">لینک 3</a></li>
-                    <li><a href="#">لینک 4</a></li>
+                    <li><a href="#"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>لینک 1</a></li>
+                    <li><a href="#"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>لینک 2</a></li>
+                    <li><a href="#"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>لینک 3</a></li>
+                    <li><a href="#"><i class="uk-margin-small-left" data-uk-icon="icon: chevron-double-right; ratio:0.9"></i>لینک 4</a></li>
                 </ul>
             </div>
             <div>
-                <ul class="uk-nav uk-nav-default uk-text-light md">
+                <ul class="uk-nav uk-nav-default icon-nav uk-text-light md">
                     <li class="uk-nav-header lg">تماس با ما</li>
-                    <li><a href="#">تهران، مارلیک، خیابان سنبل</a></li>
-                    <li><a href="mailto:info@parsmvc.ir">info@parsmvc.ir</a></li>
-                    <li><a dir="ltr" class="yekan-en" href="tel:+989108897900">0910 8897900</a></li>
+
+                    <li>
+                        <div class="uk-grid-small" data-uk-grid>
+                            <div class="uk-width-auto">
+                                <span class="footer-icons" data-uk-icon="icon: location; ratio: 1.1"></span>
+                            </div>
+                            <div class="uk-width-expand">
+                                <p>@Model.Address</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="uk-grid-small" data-uk-grid>
+                            <div class="uk-width-auto">
+                                <span class="footer-icons" data-uk-icon="icon: mail; ratio: 1.1"></span>
+                            </div>
+                            <div class="uk-width-expand">
+                                <p><a dir="ltr" href="mailto:@Model.Email">@Model.Email</a></p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="uk-grid-small" data-uk-grid>
+                            <div class="uk-width-auto">
+                                <span class="footer-icons" data-uk-icon="icon: receiver; ratio: 1.1"></span>
+                            </div>
+                            <div class="uk-width-expand">
+                                <p><a dir="ltr" href="tel:@Model.Tel">@Model.Tel</a></p>
+                                @if (!string.IsNullOrWhiteSpace(Model.Tel2))
+                                {
+                                    <p><a dir="ltr" href="tel:@Model.Tel2">@Model.Tel2</a></p>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(Model.Mobile))
+                                {
+                                    <p><a dir="ltr" href="tel:@Model.Mobile">@Model.Mobile</a></p>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(Model.Mobile2))
+                                {
+                                    <p><a dir="ltr" href="tel:@Model.Mobile2">@Model.Mobile2</a></p>
+                                }
+                            </div>
+                        </div>
+                    </li>
                     <li>
                         <ul class="uk-iconnav" data-uk-scrollspy="cls: uk-animation-scale-down; target: li; delay: 500">
-                            <li><a href="https://www.instagram.com/parsmvc/" data-uk-icon="icon: instagram" data-uk-tooltip="title: اینستاگرام; delay: 200; animation: uk-animation-scale-up; duration: 300"></a></li>
-                            <li><a href="#" data-uk-icon="icon: twitter" data-uk-tooltip="title: توئیتر; delay: 200; animation: uk-animation-scale-up; duration: 300"></a></li>
-                            <li><a href="#" data-uk-icon="icon: facebook" data-uk-tooltip="title: فیسبوک; delay: 200; animation: uk-animation-scale-up; duration: 300"></a></li>
-                            <li><a href="#" data-uk-icon="icon: google-plus" data-uk-tooltip="title: گوگل پلاس; delay: 200; animation: uk-animation-scale-up; duration: 300"></a></li>
+                            @if (!string.IsNullOrWhiteSpace(Model.Instagram))
+                            {
+                                <li><a href="@Model.Instagram" data-uk-icon="icon: instagram"></a></li>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Facebook))
+                            {
+                                <li><a href="@Model.Facebook" data-uk-icon="icon: facebook"></a></li>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Twitter))
+                            {
+                                <li><a href="@Model.Twitter" data-uk-icon="icon: twitter"></a></li>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Youtube))
+                            {
+                                <li><a href="@Model.Youtube" data-uk-icon="icon: instagram"></a></li>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Whatsapp))
+                            {
+                                <li><a href="https://wa.me/@Model.Whatsapp" data-uk-icon="icon: whatsapp"></a></li>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Telegram))
+                            {
+                                <li><a class="custom-icon" href="@Model.Telegram"><img src="/img/telegram.svg" alt="تلگرام @Model.SiteName" width="20" data-uk-svg /></a></li>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.Aparat))
+                            {
+                                <li><a class="custom-icon" href="@Model.Aparat"><img src="/img/aparat.svg" alt="آپارات @Model.SiteName" width="20" data-uk-svg /></a></li>
+                            }
                         </ul>
                     </li>
                 </ul>

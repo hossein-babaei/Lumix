@@ -13,6 +13,16 @@ namespace Lumix.Data
         [StringLength(128, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Title { get; set; }
 
+        [Display(Name = "توضیحات")]
+        [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string Description { get; set; }
+
+        [Display(Name = "متن دکمه")]
+        [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
+        [StringLength(64, MinimumLength = 2, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string ButtonText { get; set; }
+
         [Display(Name = "تاریخ درج")]
         public DateTime Date { get; set; } = DateTime.Now;
 
