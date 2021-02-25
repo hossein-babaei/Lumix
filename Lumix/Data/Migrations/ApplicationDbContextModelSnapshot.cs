@@ -337,6 +337,53 @@ namespace Lumix.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("HomeCategoryBoxes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BigPicture = "1.jpg",
+                            Href = "#",
+                            SmallPicture = "1-xs.jpg",
+                            Sort = 1,
+                            Title = "دسته اول"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BigPicture = "2.jpg",
+                            Href = "#",
+                            SmallPicture = "2-xs.jpg",
+                            Sort = 2,
+                            Title = "دسته دوم"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BigPicture = "3.jpg",
+                            Href = "#",
+                            SmallPicture = "3-xs.jpg",
+                            Sort = 3,
+                            Title = "دسته سوم"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BigPicture = "4.jpg",
+                            Href = "#",
+                            SmallPicture = "4-xs.jpg",
+                            Sort = 4,
+                            Title = "دسته چهارم"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            BigPicture = "5.jpg",
+                            Href = "#",
+                            SmallPicture = "5-xs.jpg",
+                            Sort = 5,
+                            Title = "دسته پنجم"
+                        });
                 });
 
             modelBuilder.Entity("Lumix.Data.HomeFeatureBox", b =>

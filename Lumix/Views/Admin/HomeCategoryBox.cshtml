@@ -44,11 +44,6 @@
             $('#image-name-input').val(id);
             $('#e-modal #action').val(action);
             $('#e-modal .showcase').attr('src', '/img/home-category/' + imgName);
-            if (type == 'lg') {
-                $('#e-modal #size').text('سایز مناسب برای این تصویر => width: px | height: px');
-            } else {
-                $('#e-modal #size').text('سایز مناسب برای این تصویر => width: px | height: px');
-            }
             UIkit.modal('#e-modal').show();
         }
         $(document).ready(function () {
@@ -104,10 +99,22 @@
         </ul>
     </div>
     <div class="uk-width-expand@m uk-flex uk-flex-left">
-        <a class="uk-button uk-button-primary" href="#create-modal" uk-toggle>افزودن جدید</a>
+        @*<a class="uk-button uk-button-primary" href="#create-modal" uk-toggle>افزودن جدید</a>*@
     </div>
 </div>
 <div class="uk-grid-small uk-child-width-1-1" uk-grid>
+    <div>
+        <div class="uk-padding-small box">
+            <h4>سایز تصاویر مورد نیاز</h4>
+            <ul class="uk-list uk-text-light yekan-en">
+                <li><p>سایز مورد نیاز برای تمامی تصاویر کوچک برابر است با: width = 489px و height = 507px</p></li>
+                <li><p>سایز مورد نیاز برای تصویر بزرگ مورد اول برابر است با: width = 1920px و height = 954px</p></li>
+                <li><p>سایز مورد نیاز برای تصویر بزرگ موارد دوم و سوم برابر است با: width = 489px و height = 507px</p></li>
+                <li><p>سایز مورد نیاز برای تصویر بزرگ مورد چهارم برابر است با: width = 485px و height = 396px</p></li>
+                <li><p>سایز مورد نیاز برای تصویر بزرگ مورد پنجم برابر است با: width = 395px و height = 563px</p></li>
+            </ul>
+        </div>
+    </div>
     @foreach (var item in Model)
     {
         <div>
@@ -118,7 +125,7 @@
                             <div>
                                 <a onclick="editImage('@item.BigPicture', @item.Id, '/admin/edit-home-category-image', 'lg')">
                                     <p>تصویر بزرگ</p>
-                                    <img src="~/img/home-category/@item.BigPicture" class="showcase" />
+                                    <img src="~/img/home-category/@item.BigPicture" class="showcase uk-width-1-2" />
                                 </a>
                             </div>
                             <div>
@@ -130,39 +137,35 @@
                         </div>
                     </div>
                     <div class="uk-width-1-1@s uk-width-4-5@m">
-                        <form id="s-@item.Id" class="uk-form-stacked uk-grid-small" uk-grid>
+                        <form id="s-@item.Id" class="uk-form-stacked uk-grid-small uk-child-width-1-1" uk-grid>
                             <input type="hidden" name="id" value="@item.Id" />
-                            <input type="hidden" name="Image" value="@item.BigPicture" />
-                            <input type="hidden" name="ImageSm" value="@item.SmallPicture" />
-                            <div class="uk-width-1-1@s uk-width-1-2@m">
+                            <input type="hidden" name="BigPicture" value="@item.BigPicture" />
+                            <input type="hidden" name="SmallPicture" value="@item.SmallPicture" />
+                            <div>
                                 <label class="uk-form-label"> @Html.DisplayNameFor(a => a.Title)</label>
                                 <div class="uk-form-controls">
                                     <input class="uk-input uk-border-rounded" type="text" name="Title" value="@item.Title" />
                                 </div>
                             </div>
-                            <div class="uk-width-1-1@s uk-width-1-2@m">
-                                <div class="uk-grid-small" uk-grid>
-                                    <div class="uk-width-1-1@s uk-width-2-3@m">
-                                        <label class="uk-form-label"> @Html.DisplayNameFor(a => a.Href)</label>
-                                        <div class="uk-form-controls">
-                                            <input dir="ltr" class="uk-input uk-border-rounded" type="text" name="Href" value="@item.Href" />
-                                        </div>
-                                    </div>
-                                    <div class="uk-width-1-1@s uk-width-1-3@m">
-                                        <label class="uk-form-label"> @Html.DisplayNameFor(a => a.Sort)</label>
-                                        <div class="uk-form-controls">
-                                            <input dir="ltr" class="uk-input uk-border-rounded" type="text" name="Sort" value="@item.Sort" />
-                                        </div>
-                                    </div>
+                            <div>
+                                <label class="uk-form-label"> @Html.DisplayNameFor(a => a.Href)</label>
+                                <div class="uk-form-controls">
+                                    <input dir="ltr" class="uk-input uk-border-rounded" type="text" name="Href" value="@item.Href" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="uk-form-label"> @Html.DisplayNameFor(a => a.Sort)</label>
+                                <div class="uk-form-controls">
+                                    <input readonly dir="ltr" class="uk-input uk-border-rounded" type="text" name="Sort" value="@item.Sort" />
                                 </div>
                             </div>
                             <div class="uk-width-1-1 uk-text-center uk-flex uk-flex-center uk-grid-large" uk-grid>
                                 <div>
                                     <button type="button" class="uk-button uk-button-primary uk-border-rounded uk-button-small" onclick="edit(@item.Id)">ذخیره تغییرات</button>
                                 </div>
-                                <div>
-                                    <button type="button" class="uk-button uk-button-danger uk-border-rounded uk-button-small" onclick="remove(@item.Id)">حذف</button>
-                                </div>
+                                @*<div>
+                <button type="button" class="uk-button uk-button-danger uk-border-rounded uk-button-small" onclick="remove(@item.Id)">حذف</button>
+            </div>*@
                             </div>
                         </form>
                     </div>
@@ -195,8 +198,17 @@
                     </div>
                     <div class="uk-width-1-1">
                         <div class="uk-alert-primary uk-width-1-1 uk-text-center uk-border-rounded" uk-alert>
-                            <p id="size"></p>
-                            <p>لطفا فقط از تصویر با پسوند .jpg, .webp یا .png استفاده کنید.</p>
+                            <p class="sm uk-text-light">لطفا فقط از تصویر با پسوند .jpg, .webp یا .png استفاده کنید.</p>
+                        </div>
+                        <div class="uk-alert-danger uk-width-1-1 uk-border-rounded" uk-alert>
+                            <h4>سایز تصاویر مورد نیاز</h4>
+                            <ul class="uk-list uk-text-light xs yekan-en">
+                                <li><p>سایز مورد نیاز برای تمامی تصاویر کوچک برابر است با: width = 489px و height = 507px</p></li>
+                                <li><p>سایز مورد نیاز برای تصویر بزرگ مورد اول برابر است با: width = 1920px و height = 954px</p></li>
+                                <li><p>سایز مورد نیاز برای تصویر بزرگ موارد دوم و سوم برابر است با: width = 489px و height = 507px</p></li>
+                                <li><p>سایز مورد نیاز برای تصویر بزرگ مورد چهارم برابر است با: width = 485px و height = 396px</p></li>
+                                <li><p>سایز مورد نیاز برای تصویر بزرگ مورد پنجم برابر است با: width = 395px و height = 563px</p></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -219,4 +231,3 @@
         </div>
     </div>
 </div>
-<partial name="~/Views/Admin/Create/HomeCategoryBox.cshtml" model="m" />
