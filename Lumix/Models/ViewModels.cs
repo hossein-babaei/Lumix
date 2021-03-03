@@ -5,6 +5,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Lumix.Models
 {
+    public class ContactUsVM
+    {
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string Domain { get; set; }
+        public string MapUrl { get; set; }
+        public string PageContent { get; set; }
+    }
+
     public class HomeVM
     {
         public string Title { get; set; }
@@ -96,17 +105,17 @@ namespace Lumix.Models
         public bool IndexMeta { get; set; }
     }
 
-    public class ContactUsVM
-    {
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string Content { get; set; }
-        public string MapUrl { get; set; }
-        public string Tel { get; set; }
-        public string Email { get; set; }
-        public string Address { get; set; }
-        public string Instagram { get; set; }
-    }
+    //public class ContactUsVM
+    //{
+    //    public string Title { get; set; }
+    //    public string Description { get; set; }
+    //    public string Content { get; set; }
+    //    public string MapUrl { get; set; }
+    //    public string Tel { get; set; }
+    //    public string Email { get; set; }
+    //    public string Address { get; set; }
+    //    public string Instagram { get; set; }
+    //}
 
     public class GetProductTagsVM
     {

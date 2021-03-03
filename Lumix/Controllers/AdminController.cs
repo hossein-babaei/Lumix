@@ -371,7 +371,8 @@ namespace Lumix.Controllers
                 {
                     await file.CopyToAsync(stream);
                 }
-                return Ok();
+                TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+                return Redirect(Request.Headers["Referer"].ToString());
             }
             catch (Exception)
             {

@@ -541,12 +541,61 @@ footer .custom-icon {
         background: #fff;
         border: 1px solid #eee;
         text-align: center;
-        padding: 40px 
+        padding: 40px
     }
 
-    #feature-box .box .uk-h5 {
-        margin: 25px 0 5px 0 
+        #feature-box .box .uk-h5 {
+            margin: 25px 0 5px 0
+        }
+
+.page-header {
+    padding: 50px 0
+}
+
+    .page-header h2 {
+        margin-bottom: 10px
     }
+
+    .page-header .uk-breadcrumb {
+        margin: 0
+    }
+
+        .page-header .uk-breadcrumb > * > * {
+            color: #666;
+        }
+
+        .page-header .uk-breadcrumb > * > :hover, .page-header .uk-breadcrumb > * > :focus {
+            color: #333;
+        }
+
+        .page-header .uk-breadcrumb > :last-child > span, .page-header .uk-breadcrumb > :last-child > a:not([href]) {
+            color: #333;
+        }
+
+.hb-input, .hb-textarea {
+    position: relative;
+    display: inline-block;
+    line-height: 22px;
+    padding: 10px 20px;
+    width: 100%;
+    height: 42px;
+    background-color: #f7f7f7;
+    color: #000;
+    outline: 0;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    font-family: iranyekan
+}
+
+.hb-textarea {
+    height: unset;
+}
+
+.uk-form-label {
+    color: #000;
+    margin-bottom: 5px;
+    display: block
+}
 
 @media(min-width:960px) {
     .uk-navbar-nav > li > a {
@@ -604,6 +653,10 @@ footer .custom-icon {
 
     #feedback-slider img {
         max-width: 240px
+    }
+
+    iframe {
+        min-height: 400px
     }
 }
 
@@ -693,6 +746,10 @@ footer .custom-icon {
     #feedback-slider .navigation-container {
         margin: 10px 0 0 0;
         text-align: center
+    }
+
+    iframe {
+        min-height: 600px
     }
 }
 

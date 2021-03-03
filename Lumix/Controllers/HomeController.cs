@@ -4,6 +4,7 @@ using Lumix.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using reCAPTCHA.AspNetCore;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -15,11 +16,13 @@ namespace Lumix.Controllers
     public class HomeController : Controller
     {
         private readonly ApplicationDbContext db;
+        private readonly IRecaptchaService _recaptcha;
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ApplicationDbContext context, ILogger<HomeController> logger)
+        public HomeController(ApplicationDbContext context, IRecaptchaService recaptcha, ILogger<HomeController> logger)
         {
             db = context;
+            _recaptcha = recaptcha;
             _logger = logger;
         }
 
@@ -54,6 +57,50 @@ namespace Lumix.Controllers
                     Title = a.Title
                 }).Take(8).ToListAsync()
             });
+        }
+
+        [HttpGet("/contact")]
+        public async Task<IActionResult> ContactUs()
+        {
+            ViewData["Config"] = await db.Config.AsNoTracking().Select(a => new ContactUsVM
+            {
+                Description = a.ContactMetaDesc,
+                Domain = string.IsNullOrWhiteSpace(a.Domain) ? ConfigurationManager.AppSetting["Config:Domain"] : a.Domain,
+                MapUrl = string.IsNullOrWhiteSpace(a.MapUrl) ? ConfigurationManager.AppSetting["Config:MapUrl"] : a.MapUrl,
+                PageContent = a.ContactContent,
+                Title = string.IsNullOrWhiteSpace(a.ContactTitle) ? "تماس با ما" : a.ContactTitle
+            }).FirstAsync();
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken()]
+        public async Task<IActionResult> SaveContactMessage(ContactUs c)
+        {
+            var recaptcha = await _recaptcha.Validate(Request);
+            if (recaptcha.success)
+            {
+                if (ModelState.IsValid)
+                {
+                    db.Add(c);
+                    try
+                    {
+                        await db.SaveChangesAsync();
+                        TempData["msg"] = "پیغام شما برای کارشناسان ما ارسال شد. پس از بررسی در صورت لزوم با شما تماس گرفته می شود. |danger";
+                    }
+                    catch (Exception)
+                    {
+                        TempData["msg"] = "عملیات با خطا مواجه شد. خطا در برقراری ارتباط با سرور. |danger";
+                    }
+                }
+                else
+                {
+                    TempData["msg"] = "درخواست شما غیر مجاز است. لطفا فرم را بررسی نمائید. |danger";
+                }
+            }
+
+            return RedirectToAction(nameof(ContactUs));
         }
 
         public IActionResult Privacy()
