@@ -2,9 +2,33 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using X.PagedList;
 
 namespace Lumix.Models
 {
+    public class TagVM
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Route { get; set; }
+    }
+
+    public class BlogListVM
+    {
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string Domain { get; set; }
+        public IPagedList<BlogVM> Posts { get; set; }
+    }
+
+    public class BlogVM
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string Image { get; set; }
+    }
+
     public class ContactUsVM
     {
         public string Title { get; set; }

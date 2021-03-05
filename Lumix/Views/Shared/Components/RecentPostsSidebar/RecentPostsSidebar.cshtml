@@ -1,0 +1,44 @@
+﻿@model List<BlogVM>
+<div class="sidebar-item">
+    <h5>جدیدترین پست ها</h5>
+    <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid>
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div>
+                    <a asp-action="BlogDetail" asp-route-id="@item.Id" class="uk-display-block">
+                        <div class="uk-grid-small uk-flex-middle" data-uk-grid>
+                            <div class="uk-width-auto">
+                                <img data-src="/img/blog/sm-@item.Image" alt="@item.Title" data-uk-img width="40" />
+                            </div>
+                            <div class="uk-width-expand">
+                                <h6 class="uk-text-bold">@item.Title</h6>
+                            </div>
+                        </div>
+                        <p class="xs sidepost-desc">@item.Description</p>
+                    </a>
+                </div>
+            }
+        }
+        else
+        {
+            for (int i = 1; i <= 3; i++)
+            {
+                <div>
+                    <a href="#" class="uk-display-block">
+                        <div class="uk-grid-small uk-flex-middle" data-uk-grid>
+                            <div class="uk-width-auto">
+                                <img data-src="/img/mock/blog (@i).jpg" alt="post-@i" data-uk-img width="40" />
+                            </div>
+                            <div class="uk-width-expand">
+                                <h6 class="uk-text-bold">عنوان پست @i</h6>
+                            </div>
+                        </div>
+                        <p class="xs sidepost-desc">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.</p>
+                    </a>
+                </div>
+            }
+        }
+    </div>
+</div>

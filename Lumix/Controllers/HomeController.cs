@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using X.PagedList;
 
 namespace Lumix.Controllers
 {
@@ -101,6 +102,31 @@ namespace Lumix.Controllers
             }
 
             return RedirectToAction(nameof(ContactUs));
+        }
+
+        [HttpGet("/blog/{p?}")]
+        public async Task<IActionResult> Blog(int? p)
+        {
+            var config = await db.Config.AsNoTracking().Select(a => new { a.BlogTitle, a.BlogMetaDesc, a.Domain }).SingleAsync();
+
+            var model = new BlogListVM
+            {
+                Description = config.BlogMetaDesc,
+                Domain = string.IsNullOrWhiteSpace(config.Domain) ? ConfigurationManager.AppSetting["Config:Domain"] : config.Domain,
+                Title = string.IsNullOrWhiteSpace(config.BlogTitle) ? "وبلاگ لومیکس" : config.BlogTitle
+            };
+
+            var pageNum = p ?? 1;
+
+            model.Posts = await db.Blog.AsNoTracking().Select(a => new BlogVM 
+            {
+                Id = a.Id,
+                Description = a.Description,
+                Image = a.Image,
+                Title = a.Title
+            }).ToPagedListAsync(pageNum, 8);
+
+            return View(model);
         }
 
         public IActionResult Privacy()

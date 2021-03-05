@@ -1,0 +1,144 @@
+﻿@model BlogListVM
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+
+@section Meta{
+    <title>@Model.Title</title>
+    <meta name="description" content="@Model.Description" />
+    <meta name="robots" content="index, follow" />
+    @if (Model.Posts.HasPreviousPage && !Model.Posts.IsFirstPage)
+    {
+        <link rel="prev" href="@Model.Domain/blog/@(Model.Posts.PageNumber - 1)" />
+    }
+    @if (Model.Posts.HasNextPage && !Model.Posts.IsLastPage)
+    {
+        <link rel="next" href="@Model.Domain/blog/@(Model.Posts.PageNumber + 1)" />
+    }
+    @if (Model.Posts.IsFirstPage)
+    {
+        <link rel="canonical" href="@Model.Domain/blog" />
+    }
+    else
+    {
+        <link rel="canonical" href="@Model.Domain/blog/@Model.Posts.PageNumber" />
+    }
+}
+
+@section Links{
+    <link href="~/css/pagedlist.min.css" rel="stylesheet" asp-append-version="true" />
+}
+
+@section Scripts{
+    <script src="~/lib/clamp/clamp.min.js"></script>
+    <script>
+        $('.blog-box .cnt p').each(function (i, e) {
+            $clamp(e, { clamp: 4 });
+        });
+        $('.sidepost-desc').each(function (i, e) {
+            $clamp(e, { clamp: 3 });
+        });
+    </script>
+}
+
+<div class="page-header uk-cover-container uk-background-cover" data-src="/img/blog.jpg" data-uk-img>
+    <div class="uk-container">
+        <h2 class="uk-text-bold">@Model.Title</h2>
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index">خانه</a></li>
+            <li><span>وبلاگ</span></li>
+        </ul>
+    </div>
+</div>
+
+<div class="uk-container pt100 pb100">
+    <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
+                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 400">
+
+        <div class="uk-width-1-2@s uk-width-3-4@m">
+            <div class="uk-grid-medium uk-child-width-1-1 uk-child-width-1-2@m uk-flex-center uk-grid-match" data-uk-grid
+                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 300">
+                @if (Model.Posts.Any())
+                {
+                    foreach (var item in Model.Posts)
+                    {
+                        <div>
+                            <div class="blog-box uk-transition-toggle">
+
+                                <div class="uk-inline-clip">
+                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/blog/@item.Image" alt="@item.Title" data-uk-img width="900" height="625" />
+                                </div>
+
+                                <div class="details">
+                                    <h3 class="uk-margin-remove uk-text-bold uk-h4">
+                                        <a asp-action="BlogDetail" asp-route-id="@item.Id">@item.Title</a>
+                                    </h3>
+                                    <p class="sm">@item.Description</p>
+                                    <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id">بیشتر بخوانید</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                    if (Model.Posts.PageCount > 1)
+                    {
+                        <div class="uk-width-1-1">
+                            <div class="uk-text-center uk-width-1-1" dir="ltr">
+                                @Html.PagedListPager(Model.Posts, page => Url.Action("Blog", new { p = page }))
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    for (int i = 1; i < 7; i++)
+                    {
+                        <div>
+                            <div class="blog-box uk-transition-toggle">
+
+                                <div class="uk-inline-clip">
+                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/mock/blog (@i).jpg" alt="post-@i" data-uk-img width="900" height="625" />
+                                </div>
+
+                                <div class="details">
+                                    <h3 class="uk-margin-remove uk-text-bold uk-h4">
+                                        <a href="#">عنوان پست @i</a>
+                                    </h3>
+                                    <p class="sm">
+                                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد.
+                                    </p>
+                                    <a class="uk-button uk-button-text" href="#">بیشتر بخوانید</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="uk-width-1-2@s uk-width-1-4@m">
+            <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
+                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 300">
+
+                <div>
+                    <div class="sidebar-item">
+                        <h5>جستجو در وبلاگ</h5>
+                        <form id="blog-search" method="get" action="/blog/search" autocomplete="off">
+                            <input class="hb-input" type="text" name="q" value="" placeholder="جستجو..." />
+                        </form>
+                    </div>
+                </div>
+
+                <div>
+                    @await Component.InvokeAsync("RecentPostsSidebar")
+                </div>
+
+                <div>
+                    @await Component.InvokeAsync("PopularBlogTagsSidebar")
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

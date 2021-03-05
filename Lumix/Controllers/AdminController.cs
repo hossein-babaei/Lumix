@@ -571,6 +571,13 @@ namespace Lumix.Controllers
                                 await picture.CopyToAsync(stream);
                             }
 
+                            using (Image img = Image.FromStream(picture.OpenReadStream()))
+                            {
+                                var x = img.Resize(60, 60, true);
+                                var pathSm = Path.Combine(_environment.WebRootPath, "img\\Blog", "sm-" + fileName);
+                                x.Save(pathSm);
+                            }
+
                             var dateTime = rawDate.Split(' ');
                             var date = dateTime[0];
                             var time = dateTime[1];
@@ -699,6 +706,7 @@ namespace Lumix.Controllers
                         if (picture.ContentType == "image/jpeg" || picture.ContentType == "image/png")
                         {
                             var oldPic = Path.Combine(_environment.WebRootPath, "img\\blog", b.Image);
+                            var oldPicSm = Path.Combine(_environment.WebRootPath, "img\\blog", "sm-" + b.Image);
 
                             string name = Path.GetRandomFileName();
                             string ext = Path.GetExtension(picture.FileName).ToLower();
@@ -707,6 +715,13 @@ namespace Lumix.Controllers
                             using (var stream = new FileStream(path, FileMode.Create))
                             {
                                 await picture.CopyToAsync(stream);
+                            }
+
+                            using (Image img = Image.FromStream(picture.OpenReadStream()))
+                            {
+                                var x = img.Resize(60, 60, true);
+                                var pathSm = Path.Combine(_environment.WebRootPath, "img\\Blog", "sm-" + fileName);
+                                x.Save(pathSm);
                             }
 
                             b.Image = fileName;
@@ -719,6 +734,7 @@ namespace Lumix.Controllers
                                     try
                                     {
                                         System.IO.File.Delete(oldPic);
+                                        System.IO.File.Delete(oldPicSm);
                                     }
                                     catch (Exception e)
                                     {
@@ -771,6 +787,7 @@ namespace Lumix.Controllers
             if (i != null)
             {
                 var path = Path.Combine(_environment.WebRootPath, "img\\blog", i.Image);
+                var pathSm = Path.Combine(_environment.WebRootPath, "img\\blog", "sm-" + i.Image);
 
                 db.Blog.Remove(i);
 
@@ -783,6 +800,7 @@ namespace Lumix.Controllers
                 try
                 {
                     System.IO.File.Delete(path);
+                    System.IO.File.Delete(pathSm);
 
                     await db.SaveChangesAsync();
                     TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
