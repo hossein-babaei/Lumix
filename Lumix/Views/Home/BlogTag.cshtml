@@ -1,0 +1,147 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<BlogVM>
+@inject Helpers.ILinkTools _linkTools
+
+@{
+    var tagInfo = (Tag)ViewData["tagInfo"];
+    string route = tagInfo.UniqueName;
+}
+
+@section Links{
+    <link href="~/css/pagedlist.min.css" rel="stylesheet" asp-append-version="true" />
+}
+
+@section Scripts{
+    <script src="~/lib/clamp/clamp.min.js"></script>
+    <script>
+        $('.blog-box .cnt p').each(function (i, e) {
+            $clamp(e, { clamp: 4 });
+        });
+        $('.sidepost-desc').each(function (i, e) {
+            $clamp(e, { clamp: 3 });
+        });
+    </script>
+}
+
+@section Meta{
+    <title>@tagInfo.MetaTitle</title>
+    <meta name="description" content="@tagInfo.MetaDesc" />
+    @if (tagInfo.IndexMeta)
+    {
+        <meta name="robots" content="index, follow" />
+    }
+    else
+    {
+        <meta name="robots" content="none" />
+    }
+    @if (Model.HasPreviousPage && !Model.IsFirstPage)
+    {
+        <link rel="prev" href="@ViewBag.domain/blog/tag/@route/@(Model.PageNumber - 1)" />
+    }
+    @if (Model.HasNextPage && !Model.IsLastPage)
+    {
+        <link rel="next" href="@ViewBag.domain/blog/tag/@route/@(Model.PageNumber + 1)" />
+    }
+    @if (Model.IsFirstPage)
+    {
+        <link rel="canonical" href="@ViewBag.domain/blog/tag/@route" />
+    }
+    else
+    {
+        <link rel="canonical" href="@ViewBag.domain/blog/tag/@route/@Model.PageNumber" />
+    }
+}
+
+<div class="page-header uk-cover-container uk-background-cover" data-src="/img/blog.jpg" data-uk-img>
+    <div class="uk-container">
+        <h2 class="uk-text-bold">پست های وبلاگ با برچسب @tagInfo.Name</h2>
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index">خانه</a></li>
+            <li><a asp-action="Blog">وبلاگ</a></li>
+            <li><span>@tagInfo.Name</span></li>
+        </ul>
+    </div>
+</div>
+
+<div class="uk-container pt100 pb100">
+    <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
+         data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 400">
+
+        <div class="uk-width-1-2@s uk-width-3-4@m">
+            <div class="uk-grid-medium uk-child-width-1-1 uk-child-width-1-2@m uk-flex-center uk-grid-match" data-uk-grid
+                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 300">
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        string encodedTitle = _linkTools.EncodePersianLink(item.Title.ToLowerInvariant());
+                        <div>
+                            <div class="blog-box uk-transition-toggle">
+
+                                <div class="uk-inline-clip">
+                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/blog/@item.Image" alt="@item.Title" data-uk-img width="900" height="625" />
+                                </div>
+
+                                <div class="details">
+                                    <h3 class="uk-margin-remove uk-text-bold uk-h4">
+                                        <a asp-action="BlogDetail" asp-route-id="@item.Id">@item.Title</a>
+                                    </h3>
+                                    <p class="sm">@item.Description</p>
+                                    <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">بیشتر بخوانید</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                    if (Model.PageCount > 1)
+                    {
+                        <div class="uk-width-1-1">
+                            <div class="uk-text-center uk-width-1-1" dir="ltr">
+                                @Html.PagedListPager(Model, page => Url.Action("BlogTag", new { p = page, route = tagInfo.UniqueName }))
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="uk-width-1-1">
+                        <div class="uk-margin-medium-top uk-margin-medium-bottom">
+                            <div class="uk-grid-large uk-text-center uk-child-width-1-1" uk-grid>
+                                <div><i class="uk-text-danger" data-uk-icon="icon: warning; ratio: 3"></i></div>
+                                <div>
+                                    <h2>نتیجه ای پیدا نشد.</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="uk-width-1-2@s uk-width-1-4@m">
+            <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
+                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 300">
+
+                <div>
+                    <div class="sidebar-item">
+                        <h5>جستجو در وبلاگ</h5>
+                        <form id="blog-search" method="get" action="/blog/search" autocomplete="off">
+                            <input class="hb-input" type="text" name="q" placeholder="جستجو..." />
+                        </form>
+                    </div>
+                </div>
+
+                <div>
+                    @await Component.InvokeAsync("RecentPostsSidebar")
+                </div>
+
+                <div>
+                    @await Component.InvokeAsync("PopularBlogTagsSidebar")
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

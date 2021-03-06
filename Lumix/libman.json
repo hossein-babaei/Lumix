@@ -5,6 +5,21 @@
     {
       "library": "uikit@3.6.15",
       "destination": "wwwroot/lib/uikit/"
+    },
+    {
+      "provider": "jsdelivr",
+      "library": "mark.js@8.11.1",
+      "destination": "wwwroot/lib/mark.js/",
+      "files": [
+        "dist/jquery.mark.es6.js",
+        "dist/jquery.mark.es6.min.js",
+        "dist/jquery.mark.js",
+        "dist/jquery.mark.min.js",
+        "dist/mark.es6.js",
+        "dist/mark.es6.min.js",
+        "dist/mark.js",
+        "dist/mark.min.js"
+      ]
     }
   ]
 }

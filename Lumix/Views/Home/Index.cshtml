@@ -1,4 +1,5 @@
 ﻿@model HomeVM
+@inject Helpers.ILinkTools _linkTools
 
 @section Meta{
     <title>@Model.Title</title>
@@ -331,6 +332,7 @@
                     {
                         foreach (var item in Model.Posts)
                         {
+                            string encodedTitle = _linkTools.EncodePersianLink(item.Title.ToLowerInvariant());
                             <div class="swiper-slide">
                                 <div class="blog-box uk-transition-toggle">
 
@@ -340,7 +342,7 @@
 
                                     <div class="details">
                                         <h3 class="uk-margin-remove uk-text-bold uk-h4">
-                                            <a asp-action="BlogDetail" asp-route-id="@item.Id">@item.Title</a>
+                                            <a asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">@item.Title</a>
                                         </h3>
                                         <p class="sm">@item.Description</p>
                                         <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id">بیشتر بخوانید</a>

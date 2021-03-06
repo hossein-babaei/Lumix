@@ -1,6 +1,7 @@
 ﻿@model BlogListVM
 @using X.PagedList
 @using X.PagedList.Mvc.Core
+@inject Helpers.ILinkTools _linkTools
 
 @section Meta{
     <title>@Model.Title</title>
@@ -52,7 +53,7 @@
 
 <div class="uk-container pt100 pb100">
     <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
-                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 400">
+         data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 400">
 
         <div class="uk-width-1-2@s uk-width-3-4@m">
             <div class="uk-grid-medium uk-child-width-1-1 uk-child-width-1-2@m uk-flex-center uk-grid-match" data-uk-grid
@@ -61,6 +62,7 @@
                 {
                     foreach (var item in Model.Posts)
                     {
+                        string encodedTitle = _linkTools.EncodePersianLink(item.Title.ToLowerInvariant());
                         <div>
                             <div class="blog-box uk-transition-toggle">
 
@@ -73,7 +75,7 @@
                                         <a asp-action="BlogDetail" asp-route-id="@item.Id">@item.Title</a>
                                     </h3>
                                     <p class="sm">@item.Description</p>
-                                    <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id">بیشتر بخوانید</a>
+                                    <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">بیشتر بخوانید</a>
                                 </div>
 
                             </div>

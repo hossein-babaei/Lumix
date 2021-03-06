@@ -1,0 +1,66 @@
+﻿@model Blog
+@inject Helpers.ILinkTools _linkTools
+
+@{ 
+    string encodedTitle = _linkTools.EncodePersianLink(Model.Title.ToLowerInvariant());
+}
+
+@section Meta{
+    <title>@Model.MetaTitle</title>
+    <meta name="description" content="@Model.MetaDescription" />
+    @if (Model.IndexMeta)
+    {
+        <meta name="robots" content="index, follow" />
+    }
+    else
+    {
+        <meta name="robots" content="none" />
+    }
+    <link rel="canonical" href="@ViewBag.domain/blog/post/@Model.Id/@encodedTitle" />
+}
+
+<div class="page-header uk-cover-container uk-background-cover" data-src="/img/blog.jpg" data-uk-img>
+    <div class="uk-container">
+        <h2 class="uk-text-bold">@Model.Title</h2>
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index">خانه</a></li>
+            <li><a asp-action="Blog">وبلاگ</a></li>
+            <li><span>@Model.Title</span></li>
+        </ul>
+    </div>
+</div>
+
+<div class="uk-container pt100 pb100">
+    <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
+         data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 400">
+
+        <div class="uk-width-3-4@m">
+            
+        </div>
+
+        <div class="uk-width-1-4@m">
+            <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid
+                 data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 300">
+
+                <div>
+                    <div class="sidebar-item">
+                        <h5>جستجو در وبلاگ</h5>
+                        <form id="blog-search" method="get" action="/blog/search" autocomplete="off">
+                            <input class="hb-input" type="text" name="q" placeholder="جستجو..." />
+                        </form>
+                    </div>
+                </div>
+
+                <div>
+                    @await Component.InvokeAsync("RecentPostsSidebar")
+                </div>
+
+                <div>
+                    @await Component.InvokeAsync("PopularBlogTagsSidebar")
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
