@@ -24,7 +24,7 @@ namespace Lumix.Data
         public string Mobile2 { get; set; }
 
         [Display(Name = "ایمیل")]
-        [StringLength(128, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(128, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Email { get; set; }
 
         [Display(Name = "کد پستی")]
@@ -36,35 +36,35 @@ namespace Lumix.Data
         public string Address { get; set; }
 
         [Display(Name = "آپارات")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Aparat { get; set; }
 
         [Display(Name = "اینستاگرام")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Instagram { get; set; }
 
         [Display(Name = "تلگرام")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Telegram { get; set; }
 
         [Display(Name = "فیسبوک")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Facebook { get; set; }
 
         [Display(Name = "توئیتر")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Twitter { get; set; }
 
         [Display(Name = "گوگل")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Google { get; set; }
 
         [Display(Name = "یوتیوب")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Youtube { get; set; }
 
         [Display(Name = "واتساپ")]
-        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 1, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Whatsapp { get; set; }
 
         //[Display(Name = "مرکز پیام")]
@@ -129,6 +129,14 @@ namespace Lumix.Data
         [Display(Name = "توضیحات متا صفحه لیست وبلاگ")]
         [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string BlogMetaDesc { get; set; }
+
+        [Display(Name = "عنوان صفحه کاتالوگ محصولات")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string CatalogTitle { get; set; }
+
+        [Display(Name = "توضیحات متا کاتالوگ محصولات")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string CatalogDescription { get; set; }
 
         [Display(Name = "عنوان صفحه درباره ما")]
         [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]

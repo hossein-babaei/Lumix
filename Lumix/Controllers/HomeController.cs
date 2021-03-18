@@ -31,7 +31,7 @@ namespace Lumix.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var config = await db.Config.AsNoTracking().Select(a => new { a.HomeTitle, a.HomeMetaDesc, a.Domain }).FirstAsync();
+            var config = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => new { a.HomeTitle, a.HomeMetaDesc, a.Domain }).FirstAsync();
 
             return View(new HomeVM
             {
@@ -66,7 +66,7 @@ namespace Lumix.Controllers
         [HttpGet("/contact")]
         public async Task<IActionResult> ContactUs()
         {
-            ViewData["Config"] = await db.Config.AsNoTracking().Select(a => new ContactUsVM
+            ViewData["Config"] = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => new ContactUsVM
             {
                 Description = a.ContactMetaDesc,
                 Domain = string.IsNullOrWhiteSpace(a.Domain) ? ConfigurationManager.AppSetting["Config:Domain"] : a.Domain,
@@ -176,7 +176,7 @@ namespace Lumix.Controllers
 
             ViewData["TagInfo"] = tagInfo;
 
-            string domain = await db.Config.AsNoTracking().Select(a => a.Domain).FirstAsync();
+            string domain = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => a.Domain).FirstAsync();
             ViewBag.domain = string.IsNullOrWhiteSpace(domain) ? ConfigurationManager.AppSetting["Config:Domain"] : domain;
 
             tagInfo.Clicks += 1;
@@ -213,10 +213,125 @@ namespace Lumix.Controllers
             db.Update(item);
             await db.SaveChangesAsync();
 
-            string domain = await db.Config.AsNoTracking().Select(a => a.Domain).FirstAsync();
+            string domain = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => a.Domain).FirstAsync();
             ViewBag.domain = string.IsNullOrWhiteSpace(domain) ? ConfigurationManager.AppSetting["Config:Domain"] : domain;
 
             return View(item);
+        }
+        #endregion
+
+        #region Product
+        [HttpGet("/catalog/{route?}/{p?}")]
+        public async Task<IActionResult> Catalog(string route, int? p, int? size, int? style, string sort = "")
+        {
+            var pageNum = p ?? 1;
+            var pageSize = size ?? 12;
+            IQueryable<CatalogVM> query;
+
+            var config = await db.Config.AsNoTracking().Select(a => new { a.Domain, a.CatalogDescription, a.CatalogTitle }).FirstAsync();
+            var tagInfo = new Tag()
+            {
+                MetaDesc = config.CatalogDescription,
+                MetaTitle = config.CatalogTitle,
+                IndexMeta = true,
+                Name = "",
+                PageContent = "",
+                Type = (byte)TagType.Product,
+                UniqueName = "all"
+            };
+
+            if (string.IsNullOrWhiteSpace(route) || route == "all")
+            {
+                query = db.Product.Where(a => !string.IsNullOrEmpty(a.Picture) && a.ProductGallery.Any()).Select(a => new CatalogVM
+                {
+                    Clicks = a.Clicks,
+                    Code = a.Code,
+                    Description = a.Description,
+                    Id = a.Id,
+                    IsSpecial = a.IsSpecial,
+                    LastUpdate = a.LastUpdate,
+                    Picture = a.Picture,
+                    Stock = a.Stock,
+                    Title = a.Title
+                });
+            }
+            else
+            {
+                var tag = await db.Tags.SingleOrDefaultAsync(a => a.UniqueName.Equals(route));
+                if (tag == null) return NotFound();
+
+                tagInfo = tag;
+
+                query = db.ProductTag.Where(a => a.TagId.Equals(tagInfo.Id)).Join(
+                    db.Product.Where(a => !string.IsNullOrEmpty(a.Picture) && a.ProductGallery.Any()),
+                    productTag => productTag.ProductId,
+                    product => product.Id,
+                    (productTag, product) => new CatalogVM
+                    {
+                        Clicks = product.Clicks,
+                        Code = product.Code,
+                        Description = product.Description,
+                        Id = product.Id,
+                        IsSpecial = product.IsSpecial,
+                        LastUpdate = product.LastUpdate,
+                        Picture = product.Picture,
+                        Stock = product.Stock,
+                        Title = product.Title
+                    });
+
+                tag.Clicks += 1;
+                await db.SaveChangesAsync();
+            }
+
+            query = sort switch
+            {
+                "newest" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.LastUpdate),
+                "oldest" => query.OrderByDescending(a => a.Stock).ThenBy(a => a.LastUpdate),
+                "popular" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.Clicks),
+                "special" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.IsSpecial),
+                _ => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.LastUpdate),
+            };
+            var data = await query.AsNoTracking().ToPagedListAsync(pageNum, pageSize);
+
+            if (style.HasValue)
+            {
+                ViewBag.style = style.Value;
+            }
+            ViewData["Sort"] = sort;
+            ViewData["TagInfo"] = tagInfo;
+            ViewData["Domain"] = string.IsNullOrWhiteSpace(config.Domain) ? ConfigurationManager.AppSetting["Config:Domain"] : config.Domain;
+
+            return View(data);
+        }
+
+        [HttpGet("/product/{code}/{title?}")]
+        public async Task<IActionResult> Product(string code, string title)
+        {
+            if (string.IsNullOrWhiteSpace(code))
+                return NotFound();
+
+            var product = await db.Product.Include(a => a.ProductGallery).Include(a => a.ProductTags).ThenInclude(a => a.Tag).SingleOrDefaultAsync(a => a.Code.Equals(code));
+
+            if (product == null)
+                return NotFound();
+
+            if (string.IsNullOrWhiteSpace(title))
+                return RedirectToActionPermanent(nameof(Product), new { code = product.Code, title = _linkTools.EncodePersianLink(product.Title.ToLower().Trim()) });
+            else
+            {
+                var decodedTitle = _linkTools.DecodePersianLink(title).Trim();
+                if (decodedTitle != product.Title.ToLower().Trim())
+                    return RedirectToActionPermanent(nameof(Product), new { code = product.Code, title = _linkTools.EncodePersianLink(product.Title.ToLower().Trim()) });
+            }
+
+            product.Clicks += 1;
+            db.Update(product);
+            await db.SaveChangesAsync();
+
+            string domain = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => a.Domain).FirstAsync();
+            ViewBag.domain = string.IsNullOrWhiteSpace(domain) ? ConfigurationManager.AppSetting["Config:Domain"] : domain;
+
+            return View(product);
         }
         #endregion
 

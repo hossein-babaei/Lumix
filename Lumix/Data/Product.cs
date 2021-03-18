@@ -21,6 +21,10 @@ namespace Lumix.Data
         [StringLength(128, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string Title { get; set; }
 
+        [Display(Name = "توضیح کوتاه")]
+        [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
+        public string Description { get; set; }
+
         [Display(Name = "معرفی محصول")]
         [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
         public string Introduction { get; set; }
@@ -38,7 +42,7 @@ namespace Lumix.Data
 
         [Display(Name = "متا تگ توضیحات سئو")]
         [Required(ErrorMessage = "پر کردن {0} الزامی است.")]
-        [StringLength(256, MinimumLength = 40, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 10, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string MetaDescription { get; set; }
 
         [Display(Name = "توسط ربات های جستجو دیده شود؟")]

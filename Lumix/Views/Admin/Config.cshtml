@@ -223,6 +223,16 @@
                         <span asp-validation-for="BlogMetaDesc" class="uk-text-danger"></span>
                     </div>
                     <div>
+                        <label asp-for="CatalogTitle" class="uk-form-label"></label>
+                        <input asp-for="CatalogTitle" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="CatalogTitle" class="uk-text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="CatalogDescription" class="uk-form-label"></label>
+                        <input asp-for="CatalogDescription" class="uk-input uk-border-rounded" />
+                        <span asp-validation-for="CatalogDescription" class="uk-text-danger"></span>
+                    </div>
+                    <div>
                         <label asp-for="AboutUsTitle" class="uk-form-label"></label>
                         <input asp-for="AboutUsTitle" class="uk-input uk-border-rounded" />
                         <span asp-validation-for="AboutUsTitle" class="uk-text-danger"></span>
@@ -279,6 +289,20 @@
                                 <div class="uk-margin" uk-margin>
                                     <div uk-form-custom="target: true">
                                         <input name="file" type="file" accept=".png">
+                                        <input class="uk-input uk-border-rounded uk-form-small uk-form-width-medium" type="text" placeholder="انتخاب کنید..." disabled>
+                                    </div>
+                                    <button class="uk-button uk-button-secondary uk-button-small">آپلود</button>
+                                </div>
+                            </form>
+                            <form class="upload-form" asp-action="UploadMultimedia" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="type" value="catalog" />
+                                <label class="uk-form-label">هدر صفحه کاتالوگ محصولات (نسبت تصویر مورد نیاز 16:5)</label>
+                                <div class="uk-width-1-1 uk-margin-top uk-text-center">
+                                    <img src="~/img/catalog.jpg" width="100" />
+                                </div>
+                                <div class="uk-margin" uk-margin>
+                                    <div uk-form-custom="target: true">
+                                        <input name="file" type="file" accept=".jpg">
                                         <input class="uk-input uk-border-rounded uk-form-small uk-form-width-medium" type="text" placeholder="انتخاب کنید..." disabled>
                                     </div>
                                     <button class="uk-button uk-button-secondary uk-button-small">آپلود</button>

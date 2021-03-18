@@ -42,6 +42,11 @@
                         <input asp-for="Code" class="uk-input uk-border-rounded" />
                         <span asp-validation-for="Code" class="uk-text-danger"></span>
                     </div>
+                    <div class="uk-width-1-1">
+                        <label asp-for="Description" class="uk-form-label"></label>
+                        <textarea asp-for="Description" class="uk-textarea uk-border-rounded" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="uk-text-danger"></span>
+                    </div>
                     <div>
                         <label asp-for="IsSpecial" class="uk-form-label"></label>
                         <div class="uk-margin-small uk-grid-small uk-child-width-auto uk-grid">

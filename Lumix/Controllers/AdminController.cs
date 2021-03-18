@@ -363,6 +363,7 @@ namespace Lumix.Controllers
                 "about" => Path.Combine(_environment.WebRootPath, "img\\about.jpg"),
                 "contact" => Path.Combine(_environment.WebRootPath, "img\\contact-us.jpg"),
                 "blog" => Path.Combine(_environment.WebRootPath, "img\\blog.jpg"),
+                "catalog" => Path.Combine(_environment.WebRootPath, "img\\catalog.jpg"),
                 _ => ""
             };
             try
@@ -2263,6 +2264,8 @@ namespace Lumix.Controllers
         {
             if (ModelState.IsValid)
             {
+                p.Code = p.Code.ToLower().Trim().Replace(' ', '-');
+
                 if (await db.Product.AsNoTracking().AnyAsync(a => a.Title.Equals(p.Title) || a.Code.Equals(p.Code)))
                 {
                     TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: عنوان یا کد این محصول تکراری است. |danger";
@@ -2315,6 +2318,8 @@ namespace Lumix.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditProduct(Product p)
         {
+            p.Code = p.Code.ToLower().Trim().Replace(' ', '-');
+
             if (await db.Product.AsNoTracking().AnyAsync(a => (a.Title.Equals(p.Title) || a.Code.Equals(p.Code)) && !a.Id.Equals(p.Id)))
             {
                 TempData["msg"] = "عملیات با خطا مواجه شد. جزئیات: عنوان یا کد این محصول تکراری است. |danger";
@@ -2378,6 +2383,7 @@ namespace Lumix.Controllers
                 prd.LastUpdate = DateTime.Now;
                 prd.Introduction = p.Introduction;
                 prd.IndexMeta = p.IndexMeta;
+                prd.Description = p.Description;
 
                 db.Update(prd);
 
@@ -2494,21 +2500,7 @@ namespace Lumix.Controllers
 
             using (Image img = Image.FromStream(prdImg.OpenReadStream()))
             {
-                var x = img.Resize(400, 400, true);
-                var pathLg = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, "lg-" + fileName);
-                x.Save(pathLg);
-            }
-
-            using (Image img = Image.FromStream(prdImg.OpenReadStream()))
-            {
-                var x = img.Resize(240, 240, true);
-                var pathMd = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, "md-" + fileName);
-                x.Save(pathMd);
-            }
-
-            using (Image img = Image.FromStream(prdImg.OpenReadStream()))
-            {
-                var x = img.Resize(70, 70, true);
+                var x = img.Resize(130, 130, false);
                 var pathSm = Path.Combine(_environment.WebRootPath, "img\\product\\" + prdId, "sm-" + fileName);
                 x.Save(pathSm);
             }
@@ -2547,7 +2539,7 @@ namespace Lumix.Controllers
 
                     using (Image img = Image.FromStream(image.OpenReadStream()))
                     {
-                        var x = img.Resize(70, 70, true);
+                        var x = img.Resize(130, 130, false);
                         var pathSm = Path.Combine(_environment.WebRootPath, "img\\gallery\\" + prdId, "sm-" + fileName);
                         x.Save(pathSm);
                     }

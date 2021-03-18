@@ -27,11 +27,11 @@ namespace Lumix.Data
         public string PageContent { get; set; }
 
         [Display(Name = "عنوان متا")]
-        [StringLength(256, MinimumLength = 30, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 10, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string MetaTitle { get; set; }
 
         [Display(Name = "توضیحات متا")]
-        [StringLength(256, MinimumLength = 50, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        [StringLength(256, MinimumLength = 10, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string MetaDesc { get; set; }
 
         [Display(Name = "توسط ربات های جستجو دیده شود؟")]

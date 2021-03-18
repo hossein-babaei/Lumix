@@ -6,6 +6,19 @@ using X.PagedList;
 
 namespace Lumix.Models
 {
+    public class CatalogVM
+    {
+        public int Id { get; set; }
+        public string Code { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string Picture { get; set; }
+        public DateTime LastUpdate { get; set; }
+        public int Clicks { get; set; }
+        public bool IsSpecial { get; set; }
+        public bool Stock { get; set; }
+    }
+
     public class TagVM
     {
         public int Id { get; set; }

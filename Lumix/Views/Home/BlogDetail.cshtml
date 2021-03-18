@@ -1,7 +1,7 @@
 ﻿@model Blog
 @inject Helpers.ILinkTools _linkTools
 
-@{ 
+@{
     string encodedTitle = _linkTools.EncodePersianLink(Model.Title.ToLowerInvariant());
 }
 
@@ -35,7 +35,44 @@
          data-uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 400">
 
         <div class="uk-width-3-4@m">
-            
+
+            <div class="uk-cover-container">
+                <canvas width="900" height="625"></canvas>
+                <img data-src="/img/blog/@Model.Image" alt="@Model.Title" data-uk-img data-uk-cover />
+            </div>
+
+            <h3 class="uk-text-secondary uk-text-bold uk-h4">@Model.Title</h3>
+
+            <div class="uk-grid-small" data-uk-grid>
+                <div>
+                    <span data-uk-icon="icon: calendar; ratio: 0.9"></span>
+                    <span class="uk-margin-small-right">@(new PersianDateTime(Model.Date).ToLongDateString())</span>
+                </div>
+                <div>
+                    <span data-uk-icon="icon: user; ratio: 0.8"></span>
+                    <span class="uk-margin-small-right">@Model.ApplicationUser.Firstname @Model.ApplicationUser.Lastname</span>
+                </div>
+            </div>
+
+            <div class="uk-margin-top">@Html.Raw(Model.Text)</div>
+
+            @if (Model.BlogTags.Any())
+            {
+                <h4 class="right-title">برچسب ها</h4>
+
+                <div class="uk-grid-small uk-child-width-auto uk-flex-center" data-uk-grid
+                     data-uk-scrollspy="target: > div; cls: uk-animation-scale-up; delay: 200">
+                    @foreach (var item in Model.BlogTags)
+                    {
+                        var tag = item.Tag;
+                        <div>
+                            <a class="tag-badge xs" asp-action="BlogTags" asp-route-route="@tag.UniqueName">@tag.Name</a>
+                        </div>
+                    }
+                </div>
+            }
+
+
         </div>
 
         <div class="uk-width-1-4@m">

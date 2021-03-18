@@ -103,6 +103,10 @@ a:hover {
     text-decoration: line-through;
 }
 
+.multi-line {
+    white-space: pre-wrap;
+}
+
 img[data-src][src*='data:image'] {
     background: rgba(0,0,0,0.3);
 }
@@ -456,6 +460,15 @@ footer .custom-icon {
         padding: 25px 15px
     }
 
+.catalog-box {
+    margin: 2px 0;
+    border: 1px solid #eee;
+}
+
+    .catalog-box .details {
+        padding: 25px 15px
+    }
+
 .blog-box {
     margin: 2px 0;
     border: 1px solid #eee;
@@ -639,6 +652,63 @@ footer .custom-icon {
         background-color: #bba99d;
         color: #fff
     }
+
+.right-title {
+    position: relative;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0;
+    position: relative;
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+
+    .right-title:before {
+        content: '';
+        position: absolute;
+        width: 120px;
+        height: 1px;
+        bottom: 45px;
+        background-color: #bba99d
+    }
+
+.catalog-sort {
+    padding: 15px;
+    border: 1px solid #eee
+}
+
+    .catalog-sort .btn {
+        border: 1px solid #eee;
+        display: inline-block;
+        color: #bbb;
+        width: 39px;
+        height: 39px;
+        line-height: 39px;
+        cursor: pointer;
+        text-align: center
+    }
+
+        .catalog-sort .btn.active {
+            border-color: #ccc;
+            color: #999;
+        }
+
+.special-badge {
+    position: absolute;
+    z-index: 10;
+    top: -21px;
+    right: -63px;
+    background: rgba(187,169,157,0.9);
+    color: #fff;
+    padding: 30px 60px 8px 60px;
+    font-weight: 300;
+    transform: rotate(45deg)
+}
+
+#small-slider {
+    padding: 20px 20px 0 20px;
+    background: #f7f7f7;
+}
 
 @media(min-width:960px) {
     .uk-navbar-nav > li > a {
@@ -840,7 +910,24 @@ footer .custom-icon {
     }
 }
 
+@media(min-width:640px) {
+    .catalog-box img {
+        width: 250px
+    }
+
+    .catalog-box .desc {
+        height: 84px
+    }
+}
+
 @media(min-width:960px) {
+    .catalog-box img {
+        width: 200px
+    }
+
+    .catalog-box .desc {
+        height: 44px
+    }
 
     .hb-child-width > * {
         width: calc(100% * 1 / 3.001)
@@ -850,6 +937,14 @@ footer .custom-icon {
 @media(min-width:1200px) {
     .hb-child-width > * {
         width: 25%
+    }
+
+    .catalog-box img {
+        width: 240px
+    }
+
+    .catalog-box .desc {
+        height: 84px
     }
 }
 

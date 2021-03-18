@@ -50,7 +50,7 @@
                 {
                     <tr class="uk-text-center">
                         <td>@i</td>
-                        <td>@item.Id</td>
+                        <td>@item.Code</td>
                         <td>
                             @if (string.IsNullOrEmpty(item.Picture))
                             {
@@ -62,7 +62,7 @@
                             }
                         </td>
                         <td class="uk-table-link">
-                            <a asp-action="Product" asp-controller="Home" asp-route-id="@item.Id" target="_blank"><span>@Html.DisplayFor(modelItem => item.Title)</span></a>
+                            <a asp-action="Product" asp-controller="Home" asp-route-code="@item.Code" target="_blank"><span>@Html.DisplayFor(modelItem => item.Title)</span></a>
                         </td>
                         @if (item.IsSpecial)
                         {

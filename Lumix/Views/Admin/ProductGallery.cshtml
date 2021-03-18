@@ -154,7 +154,7 @@
             <div id="box" class="uk-width-1-1 uk-flex uk-flex-center uk-position-relative" uk-lightbox>
                 <span class="delete" style="right:40%" uk-icon="close" onclick="remove(0, @productDetail.Id, 0)" uk-tooltip="title: حذف تصویر; delay: 200; animation: uk-animation-scale-up; duration: 300"></span>
                 <a href="/img/product/@productDetail.Id/@productDetail.Picture" data-caption="تصویر اصلی محصول (@productDetail.Title)">
-                    <img width="140" class="uk-border-rounded" src="/img/product/@productDetail.Id/md-@productDetail.Picture" alt="تصویری وجود ندارد" />
+                    <img width="140" class="uk-border-rounded" src="/img/product/@productDetail.Id/@productDetail.Picture" alt="تصویری وجود ندارد" />
                 </a>
             </div>
         }
@@ -174,7 +174,7 @@
                             <button type="button" onclick="uploadPic()" class="uk-button uk-button-primary uk-form-small" style="border-radius:0">انجام آپلود</button>
                         </div>
                         <div class="uk-width-1-1">
-                            <p class="uk-margin-top sm">سایز مناسب برای این تصویر (Width: 1200px, Height: 1200px)</p>
+                            <p class="uk-margin-top sm">سایز مناسب برای این تصویر (Width: 600px, Height: 600px)</p>
                         </div>
                     </form>
                 </div>
