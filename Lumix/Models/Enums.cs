@@ -27,4 +27,9 @@
         h5,
         h6
     }
+
+    public enum BannerType
+    {
+        HomePageMiddle
+    }
 }

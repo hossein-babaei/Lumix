@@ -161,7 +161,7 @@
 
     <div class="section-title">
         <h4>محصولات ویژه</h4>
-        <p>توضیحات بخش در این قسمت قرار می گیرد</p>
+        <p>@Model.SpecialProductsDescription</p>
     </div>
 
     <div class="uk-grid-medium uk-child-width-1-1 hb-child-width uk-child-width-1-3@m uk-child-width-1-4@l uk-flex-center" data-uk-grid>
@@ -169,17 +169,18 @@
         {
             foreach (var item in Model.SpecialProducts)
             {
+                string encodedTitle = _linkTools.EncodePersianLink(item.Title.ToLowerInvariant());
                 <div>
                     <div class="product-box uk-transition-toggle">
 
                         <div class="uk-inline-clip">
-                            <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/product/@item.Id/@item.Picture" alt="@item.Title" data-uk-img width="340" height="400" />
+                            <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/product/@item.Id/@item.Picture" alt="@item.Title" data-uk-img width="400" height="400" />
                         </div>
 
                         <div class="details">
                             <h2 class="uk-margin-remove uk-text-bold uk-h4">@item.Title</h2>
                             <p class="sm uk-text-bold">کد: <span>@item.Code</span></p>
-                            <a class="uk-button uk-button-secondary uk-button-small">مشاهده</a>
+                            <a class="uk-button uk-button-secondary uk-button-small" asp-action="Product" asp-route-code="@item.Code" asp-route-title="@encodedTitle">مشاهده</a>
                         </div>
 
                     </div>
@@ -194,7 +195,7 @@
                     <div class="product-box uk-transition-toggle">
 
                         <div class="uk-inline-clip">
-                            <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/mock/product (@i).jpg" alt="product-@i" data-uk-img width="340" height="400" />
+                            <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/mock/product (@i).jpg" alt="product-@i" data-uk-img width="400" height="400" />
                         </div>
 
                         <div class="details">
@@ -215,35 +216,70 @@
 <div class="pt100">
     <div class="uk-grid-column-collapse uk-grid-row-medium uk-child-width-1-1 uk-child-width-1-2@m" data-uk-grid>
 
-        <div>
-            <div class="uk-cover-container">
+        @if (Model.Banners.Any())
+        {
+            foreach (var item in Model.Banners)
+            {
+                var index = Model.Banners.IndexOf(item);
+                <div>
+                    <div class="uk-cover-container">
 
-                <canvas width="1800" height="800"></canvas>
-                <img data-src="/img/mock/banner (1).jpg" alt="banner 1" data-uk-img data-uk-cover>
+                        <canvas width="1800" height="800"></canvas>
+                        <img data-src="/img/banner/@item.Image" alt="@item.Title" data-uk-img data-uk-cover>
 
-                <div class="hb-overlay hb-overlay-right">
-                    <h5 class="uk-h4 uk-text-bold uk-margin-remove">بنر اول</h5>
-                    <h6 class="uk-h5 main-color uk-text-bold uk-margin-small-top">توضیحات و کلمات کلیدی بنر اول</h6>
-                    <a class="uk-button uk-button-secondary">لینک بنر اول</a>
+                        @if (index % 2 == 0)
+                        {
+                            <div class="hb-overlay hb-overlay-right">
+                                <h5 class="uk-h4 uk-text-bold uk-margin-remove">@item.Title</h5>
+                                <h6 class="uk-h5 main-color uk-text-bold uk-margin-small-top">@item.Description</h6>
+                                <a href="@item.Url" class="uk-button uk-button-secondary">@item.ButtonText</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="hb-overlay hb-overlay-left">
+                                <h5 class="uk-h4 uk-text-bold uk-margin-remove">@item.Title</h5>
+                                <h6 class="uk-h5 main-color uk-text-bold uk-margin-small-top">@item.Description</h6>
+                                <a href="@item.Url" class="uk-button uk-button-secondary">@item.ButtonText</a>
+                            </div>
+                        }
+
+                    </div>
                 </div>
+            }
+        }
+        else
+        {
+            <div>
+                <div class="uk-cover-container">
 
-            </div>
-        </div>
+                    <canvas width="1800" height="800"></canvas>
+                    <img data-src="/img/mock/banner (1).jpg" alt="banner 1" data-uk-img data-uk-cover>
 
-        <div>
-            <div class="uk-cover-container">
+                    <div class="hb-overlay hb-overlay-right">
+                        <h5 class="uk-h4 uk-text-bold uk-margin-remove">بنر اول</h5>
+                        <h6 class="uk-h5 main-color uk-text-bold uk-margin-small-top">توضیحات و کلمات کلیدی بنر اول</h6>
+                        <a class="uk-button uk-button-secondary">لینک بنر اول</a>
+                    </div>
 
-                <canvas width="1800" height="800"></canvas>
-                <img data-src="/img/mock/banner (2).jpg" alt="banner 1" data-uk-img data-uk-cover>
-
-                <div class="hb-overlay hb-overlay-left">
-                    <h5 class="uk-h4 uk-text-bold uk-margin-remove">بنر دوم</h5>
-                    <h6 class="uk-h5 main-color uk-text-bold uk-margin-small-top">توضیحات و کلمات کلیدی بنر دوم</h6>
-                    <a class="uk-button uk-button-secondary">لینک بنر دوم</a>
                 </div>
-
             </div>
-        </div>
+
+            <div>
+                <div class="uk-cover-container">
+
+                    <canvas width="1800" height="800"></canvas>
+                    <img data-src="/img/mock/banner (2).jpg" alt="banner 1" data-uk-img data-uk-cover>
+
+                    <div class="hb-overlay hb-overlay-left">
+                        <h5 class="uk-h4 uk-text-bold uk-margin-remove">بنر دوم</h5>
+                        <h6 class="uk-h5 main-color uk-text-bold uk-margin-small-top">توضیحات و کلمات کلیدی بنر دوم</h6>
+                        <a class="uk-button uk-button-secondary">لینک بنر دوم</a>
+                    </div>
+
+                </div>
+            </div>
+        }
 
     </div>
 </div>
@@ -253,7 +289,7 @@
 
     <div class="section-title">
         <h4>محصولات پر بازدید</h4>
-        <p>توضیحات بخش در این قسمت قرار می گیرد</p>
+        <p>@Model.PopularProductsDescription</p>
     </div>
 
     <div id="popular-slider" class="uk-position-relative">
@@ -263,17 +299,18 @@
                 {
                     foreach (var item in Model.PopularProducts)
                     {
+                        string encodedTitle = _linkTools.EncodePersianLink(item.Title.ToLowerInvariant());
                         <div class="swiper-slide">
                             <div class="product-box uk-transition-toggle">
 
                                 <div class="uk-inline-clip">
-                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/product/@item.Id/@item.Picture" alt="@item.Title" data-uk-img width="340" height="400" />
+                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/product/@item.Id/@item.Picture" alt="@item.Title" data-uk-img width="400" height="400" />
                                 </div>
 
                                 <div class="details">
                                     <h2 class="uk-margin-remove uk-text-bold uk-h4">@item.Title</h2>
                                     <p class="sm uk-text-bold">کد: <span>@item.Code</span></p>
-                                    <a class="uk-button uk-button-secondary uk-button-small">مشاهده</a>
+                                    <a class="uk-button uk-button-secondary uk-button-small" asp-action="Product" asp-route-code="@item.Code" asp-route-title="@encodedTitle">مشاهده</a>
                                 </div>
 
                             </div>
@@ -288,7 +325,7 @@
                             <div class="product-box uk-transition-toggle">
 
                                 <div class="uk-inline-clip">
-                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/mock/product (@i).jpg" alt="product-@i" data-uk-img width="340" height="400" />
+                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/mock/product (@i).jpg" alt="product-@i" data-uk-img width="400" height="400" />
                                 </div>
 
                                 <div class="details">
@@ -321,7 +358,7 @@
 
         <div class="section-title">
             <h4>وبلاگ لومیکس</h4>
-            <p>توضیحات بخش در این قسمت قرار می گیرد</p>
+            <p>@Model.HomeBlogDescription</p>
         </div>
 
         <div class="uk-position-relative">
@@ -397,7 +434,7 @@
 
     <div class="section-title">
         <h4>مشتریان ما</h4>
-        <p>توضیحات بخش در این قسمت قرار می گیرد</p>
+        <p>@Model.HomeCustomersDescription</p>
     </div>
 
     <div id="feedback-slider" class="swiper-container bg-w">

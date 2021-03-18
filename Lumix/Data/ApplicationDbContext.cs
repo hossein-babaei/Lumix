@@ -17,6 +17,7 @@ namespace Lumix.Data
 
         public DbSet<AdminTheme> AdminTheme { get; set; }
         public DbSet<ApplicationUser> ApplicationUser { get; set; }
+        public DbSet<Banner> Banner { get; set; }
         public DbSet<Blog> Blog { get; set; }
         public DbSet<BlogTag> BlogTag { get; set; }
         public DbSet<Config> Config { get; set; }

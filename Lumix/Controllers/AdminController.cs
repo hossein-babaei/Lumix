@@ -1106,7 +1106,14 @@ namespace Lumix.Controllers
         [HttpGet]
         public async Task<IActionResult> Slider()
         {
-            return View(await db.MainSlider.AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+            var data = await db.MainSlider.AsNoTracking().OrderBy(a => a.Sort).ToListAsync();
+
+            if (data.Any())
+                ViewData["Sort"] = data.Max(a => a.Sort) + 1;
+            else
+                ViewData["Sort"] = 1;
+
+            return View(data);
         }
 
         [HttpPost]
@@ -1443,7 +1450,13 @@ namespace Lumix.Controllers
         [HttpGet]
         public async Task<IActionResult> FeedbackSlider()
         {
-            return View(await db.UsersFeedback.AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+            var data = await db.UsersFeedback.AsNoTracking().OrderBy(a => a.Sort).ToListAsync();
+
+            if (data.Any())
+                ViewData["Sort"] = data.Max(a => a.Sort) + 1;
+            else
+                ViewData["Sort"] = 1;
+            return View(data );
         }
 
         [HttpPost]
@@ -1657,7 +1670,13 @@ namespace Lumix.Controllers
         [HttpGet]
         public async Task<IActionResult> HomeFeatureBox()
         {
-            return View(await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+            var data = await db.HomeFeatureBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync();
+
+            if (data.Any())
+                ViewData["Sort"] = data.Max(a => a.Sort) + 1;
+            else
+                ViewData["Sort"] = 1;
+            return View(data);
         }
 
         [HttpPost]
@@ -1884,7 +1903,13 @@ namespace Lumix.Controllers
         [HttpGet]
         public async Task<IActionResult> HomeCategoryBox()
         {
-            return View(await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync());
+            var data = await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync();
+
+            if (data.Any())
+                ViewData["Sort"] = data.Max(a => a.Sort) + 1;
+            else
+                ViewData["Sort"] = 1;
+            return View(data);
         }
 
         [HttpPost]
@@ -2781,6 +2806,236 @@ namespace Lumix.Controllers
                 TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
             }
             return Redirect(Request.Headers["Referer"].ToString());
+        }
+        #endregion
+
+        #region Banners
+        [HttpGet]
+        public async Task<IActionResult> Banners()
+        {
+            var data = await db.Banner.AsNoTracking().OrderBy(a => a.Sort).ToListAsync();
+
+            return View(data);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Banners(Banner m, IFormFile pic)
+        {
+            if (ModelState.IsValid)
+            {
+                if (pic != null)
+                {
+                    if (pic.Length <= 512000)
+                    {
+                        if (pic.ContentType == "image/jpeg" || pic.ContentType == "image/png" || pic.ContentType == "image/webp")
+                        {
+
+                            if (await db.Banner.AnyAsync(a => a.Sort.Equals(m.Sort) && a.Type.Equals(m.Type)))
+                            {
+                                TempData["msg"] = "ترتیب وارد شده توسط شما تکراری است. |danger";
+                                return RedirectToAction(nameof(Banners));
+                            }
+
+                            var fileName = Path.GetRandomFileName() + Path.GetExtension(pic.FileName).ToLower();
+                            var path = Path.Combine(_environment.WebRootPath, "img\\banner", fileName);
+
+                            if (!Directory.Exists(Path.Combine(_environment.WebRootPath, "img\\banner")))
+                            {
+                                Directory.CreateDirectory(Path.Combine(_environment.WebRootPath, "img\\banner"));
+                            }
+
+                            using (var stream = new FileStream(path, FileMode.Create))
+                            {
+                                await pic.CopyToAsync(stream);
+                            }
+                            try
+                            {
+                                m.Image = fileName;
+                                db.Add(m);
+                                await db.SaveChangesAsync();
+                                TempData["msg"] = "عملیات موفقیت آمیز بود. |success";
+                            }
+                            catch (Exception e)
+                            {
+                                TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message} |danger";
+                            }
+                        }
+                        else
+                        {
+                            TempData["msg"] = "لطفا یک فایل با پسوند jpg یا png انتخاب کنید |danger";
+                        }
+                    }
+                    else
+                    {
+                        TempData["msg"] = "آخرین حجم مجاز برای این تصویر 512 کیلوبایت است |danger";
+                    }
+                }
+                else
+                {
+                    TempData["msg"] = "لطفا یک تصویر انتخاب کنید |danger";
+                }
+            }
+            else
+            {
+                TempData["msg"] = "عملیات با خطا مواجه شد. لطفا مقادیر فرم را بررسی و دوباره ارسال کنید. |danger";
+            }
+            return RedirectToAction(nameof(Banners));
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditBanner(Banner m)
+        {
+            string msg;
+            string stat;
+            if (ModelState.IsValid)
+            {
+                if (await db.Banner.AnyAsync(a => !a.Id.Equals(m.Id) && a.Sort.Equals(m.Sort) && a.Type.Equals(m.Type)))
+                {
+                    msg = "ترتیب وارد شده توسط شما تکراری است.";
+                    stat = "danger";
+                    return Json(new { message = msg, status = stat });
+                }
+
+                db.Update(m);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    msg = "تغییرات با موفقیت ذخیره شد";
+                    stat = "success";
+                }
+                catch (DbUpdateException e)
+                {
+                    msg = "خطا در ذخیره اطلاعات و برقراری ارتباط با پایگاه داده رخ داده است. لطفا مجدد تلاش کنید. جزئیات: " + e.Message;
+                    stat = "danger";
+                }
+                catch (Exception e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "خطا در اعتبار سنجی فرم وجود دارد. لطفا فرم را بررسی و سپس تلاش کنید.";
+                stat = "danger";
+            }
+            return Json(new { message = msg, status = stat });
+        }
+
+        public async Task<JsonResult> RemoveBanner(int id)
+        {
+            string msg;
+            string stat;
+            var i = await db.Banner.FindAsync(id);
+            if (i != null)
+            {
+                db.Remove(i);
+                try
+                {
+                    await db.SaveChangesAsync();
+                    msg = "عملیات حذف موفقیت آمیز بود.";
+                    stat = "success";
+                }
+                catch (DbUpdateException e)
+                {
+                    msg = "خطا در ذخیره اطلاعات و برقراری ارتباط با پایگاه داده رخ داده است. لطفا مجدد تلاش کنید. جزئیات: " + e.Message;
+                    stat = "danger";
+                }
+                catch (Exception e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+                //deleting from disk
+                var path = Path.Combine(_environment.WebRootPath, "img\\banner", i.Image);
+                FileInfo fi = new FileInfo(path);
+                try
+                {
+                    fi.Delete();
+                }
+                catch (IOException e)
+                {
+                    msg = e.Message;
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "مورد درخواستی یافت نشد";
+                stat = "danger";
+            }
+            return Json(new { message = msg, status = stat });
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> EditBannerImage(IFormFile pic, int id)
+        {
+            string stat;
+            string msg;
+            if (pic != null)
+            {
+                if (pic.Length <= 512000)
+                {
+                    if (pic.ContentType == "image/jpeg" || pic.ContentType == "image/png" || pic.ContentType == "image/webp")
+                    {
+                        var path = Path.Combine(_environment.WebRootPath, "img\\banner");
+                        var i = await db.Banner.FindAsync(id);
+                        if (System.IO.File.Exists(path + i.Image))
+                        {
+                            try
+                            {
+                                System.IO.File.Delete(path + i.Image);
+                            }
+                            catch (IOException e)
+                            {
+                                msg = "خطا! فایل تصویری در حال استفاده در یک پردازش دیگر است. لطفا دوباره امتحان کنید. جزئیات: " + e.Message;
+                                stat = "uk-alert-danger";
+                                return Json(new { message = msg, status = stat });
+                            }
+                        }
+
+                        var fileName = Path.GetRandomFileName() + Path.GetExtension(pic.FileName).ToLower();
+                        var P = Path.Combine(_environment.WebRootPath, "img\\banner", fileName);
+                        using (var stream = new FileStream(P, FileMode.Create))
+                        {
+                            pic.CopyTo(stream);
+                        }
+                        try
+                        {
+                            i.Image = fileName;
+                            db.Update(i);
+                            await db.SaveChangesAsync();
+                            msg = "تصویر با موفقیت آپلود و جایگزین شد";
+                            stat = "success";
+                        }
+                        catch (NotImplementedException notImp)
+                        {
+                            msg = notImp.Message;
+                            stat = "danger";
+                        }
+                    }
+                    else
+                    {
+                        msg = "لطفا از فرمت jpg  یا png استفاده کنید";
+                        stat = "danger";
+                    }
+                }
+                else
+                {
+                    msg = "حجم تصویر بیشتر از 512 کیلوبایت است";
+                    stat = "danger";
+                }
+            }
+            else
+            {
+                msg = "لطفا یک تصویر انتخاب کنید.";
+                stat = "danger";
+            }
+            return Json(new
+            {
+                message = msg,
+                status = stat
+            });
         }
         #endregion
     }

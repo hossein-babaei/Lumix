@@ -56,7 +56,12 @@ namespace Lumix.Models
         public string Title { get; set; }
         public string Description { get; set; }
         public string Domain { get; set; }
+        public string SpecialProductsDescription { get; set; }
+        public string PopularProductsDescription { get; set; }
+        public string HomeBlogDescription { get; set; }
+        public string HomeCustomersDescription { get; set; }
         public List<Blog> Posts { get; set; }
+        public List<Banner> Banners { get; set; }
         public List<MainSlider> Slides { get; set; }
         public List<UsersFeedback> Feedbacks { get; set; }
         public List<HomeFeatureBox> HomeFeatureBoxes { get; set; }

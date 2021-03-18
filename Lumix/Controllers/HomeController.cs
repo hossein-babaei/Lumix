@@ -31,15 +31,25 @@ namespace Lumix.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var config = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => new { a.HomeTitle, a.HomeMetaDesc, a.Domain }).FirstAsync();
+            var config = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => new
+            {
+                a.HomeTitle,
+                a.HomeMetaDesc,
+                a.Domain,
+                a.SpecialProductsDescription,
+                a.PopularProductsDescription,
+                a.HomeCustomersDescription,
+                a.HomeBlogDescription
+            }).FirstAsync();
 
             return View(new HomeVM
             {
                 Domain = string.IsNullOrWhiteSpace(config.Domain) ? ConfigurationManager.AppSetting["Config:Domain"] : config.Domain,
                 Title = config.HomeTitle,
                 Description = config.HomeMetaDesc,
-                Posts = await db.Blog.AsNoTracking().OrderByDescending(a => a.Date).Take(6).ToListAsync(),
                 Feedbacks = await db.UsersFeedback.AsNoTracking().OrderBy(a => a.Sort).ToListAsync(),
+                Posts = await db.Blog.AsNoTracking().OrderByDescending(a => a.Date).Take(6).ToListAsync(),
+                Banners = await db.Banner.AsNoTracking().Where(a => a.Type.Equals((byte)BannerType.HomePageMiddle)).OrderBy(a => a.Sort).Take(2).ToListAsync(),
                 Slides = await db.MainSlider.AsNoTracking().Where(a => a.Date.AddDays(a.Expire.Value) > DateTime.Now).OrderBy(a => a.Sort).ToListAsync(),
                 HomeCategoryBoxes = await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync(),
                 HomeFeatureBoxes = await db.HomeFeatureBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync(),

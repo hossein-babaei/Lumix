@@ -151,5 +151,21 @@ namespace Lumix.Data
 
         [Display(Name = "پیوند فریم نقشه های گوگل")]
         public string MapUrl { get; set; }
+
+        [Display(Name = "توضیحات محصولات ویژه صفحه خانه")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string SpecialProductsDescription { get; set; }
+
+        [Display(Name = "توضیحات محصولات پر بازدید صفحه خانه")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string PopularProductsDescription { get; set; }
+
+        [Display(Name = "توضیحات وبلاگ صفحه خانه")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string HomeBlogDescription { get; set; }
+
+        [Display(Name = "توضیحات مشتریان ما صفحه خانه")]
+        [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
+        public string HomeCustomersDescription { get; set; }
     }
 }

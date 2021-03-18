@@ -31,7 +31,7 @@
                     </div>
                     <div>
                         <label asp-for="Sort" class="uk-form-label"></label>
-                        <input asp-for="Sort" class="uk-input uk-border-rounded" dir="ltr" />
+                        <input asp-for="Sort" class="uk-input uk-border-rounded" dir="ltr" value="@((int)ViewData["Sort"])" />
                         <span asp-validation-for="Sort" class="uk-text-danger"></span>
                     </div>
                     <div class="uk-width-1-1">
