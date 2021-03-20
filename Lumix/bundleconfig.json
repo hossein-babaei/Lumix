@@ -76,5 +76,11 @@
     "inputFiles": [
       "wwwroot/js/home.js"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/js/layout.min.js",
+    "inputFiles": [
+      "wwwroot/js/layout.js"
+    ]
   }
 ]

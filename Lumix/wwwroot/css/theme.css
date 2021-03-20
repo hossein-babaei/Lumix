@@ -710,6 +710,83 @@ footer .custom-icon {
     background: #f7f7f7;
 }
 
+.search-container {
+    display: none;
+    width: 100%;
+    top: 105%;
+    box-sizing: border-box;
+    border: 1px solid #bba99d;
+    z-index: 979
+}
+
+.search-result {
+    max-height: 350px
+}
+
+.uk-search-large .uk-search-input {
+    font-size: 2rem;
+}
+
+#search-full .uk-modal-dialog {
+    background: rgba(255,255,255,0.9)
+}
+
+#search-full form {
+    max-width: 400px;
+}
+
+#search-full input {
+    width: 100%;
+    text-align: center;
+    position: relative
+}
+
+    #search-full input::placeholder {
+        text-align: center
+    }
+
+#search-full .input-border {
+    -webkit-animation: animateWidthToZero 0.4s linear both;
+    -moz-animation: animateWidthToZero 0.4s linear both;
+    -o-animation: animateWidthToZero 0.4s linear both;
+    animation: animateWidthToZero 0.4s linear both;
+    width: 0;
+    height: 2px;
+    margin: 0 auto;
+    background: #bba99d;
+    -webkit-transition: 0.4s all;
+    -ms-transition: 0.4s all;
+    -o-transition: 0.4s all;
+    transition: 0.4s all;
+}
+
+@keyframes animateWidthToZero {
+    0% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0%;
+    }
+}
+
+#search-full .input-border.active {
+    -webkit-animation: animateWidth 0.4s linear 0.3s both;
+    -moz-animation: animateWidth 0.4s linear 0.3s both;
+    -o-animation: animateWidth 0.4s linear 0.3s both;
+    animation: animateWidth 0.4s linear 0.3s both;
+}
+
+@keyframes animateWidth {
+    0% {
+        width: 0%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
 @media(min-width:960px) {
     .uk-navbar-nav > li > a {
         color: #ddd;
@@ -863,6 +940,16 @@ footer .custom-icon {
 
     iframe {
         min-height: 600px
+    }
+
+    .search-container-sm {
+        display: none;
+        border: 1px solid #bba99d;
+        margin-top: 10px
+    }
+
+    .search-result {
+        max-height: 300px
     }
 }
 

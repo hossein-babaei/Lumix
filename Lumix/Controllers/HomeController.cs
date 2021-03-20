@@ -72,6 +72,18 @@ namespace Lumix.Controllers
             });
         }
 
+        [HttpPost("/ajax-search")]
+        public async Task<IActionResult> AjaxSearch(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+                return BadRequest("کلمه کلیدی خالی است.");
+
+            var products = await db.Product.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Picture) && a.ProductGallery.Any() && a.Title.Contains(keyword) && a.Description.Contains(keyword))
+                .Select(a => new { a.Id, a.Code, a.Title, a.Picture, a.Description }).OrderByDescending(a => a.Id).Take(10).ToListAsync();
+
+            return Json(new { productCount = products.Count, products = products });
+        }
+
         #region Contact us
         [HttpGet("/contact")]
         public async Task<IActionResult> ContactUs()
@@ -238,7 +250,7 @@ namespace Lumix.Controllers
             var pageSize = size ?? 12;
             IQueryable<CatalogVM> query;
 
-            var config = await db.Config.AsNoTracking().Select(a => new { a.Domain, a.CatalogDescription, a.CatalogTitle }).FirstAsync();
+            var config = await db.Config.AsNoTracking().OrderBy(a => a.Id).Select(a => new { a.Domain, a.CatalogDescription, a.CatalogTitle }).FirstAsync();
             var tagInfo = new Tag()
             {
                 MetaDesc = config.CatalogDescription,
