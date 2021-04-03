@@ -25,8 +25,8 @@
                     <img id="desktop-logo" data-src="/img/logo.png" alt="lumix logo" data-uk-img />
                 </div>
                 <div id="nav-search" class="uk-width-expand">
-                    <form id="header-search" class="uk-position-relative">
-                        <input class="search-input" type="search" placeholder="جستجو..." />
+                    <form asp-action="Search" asp-controller="Home" method="get" id="header-search" class="uk-position-relative">
+                        <input name="q" class="search-input" type="search" placeholder="جستجو..." />
                         <button data-uk-icon="icon: search; ratio: 1.25"></button>
                         <div class="uk-position-absolute bg-w search-container"></div>
                     </form>
@@ -81,7 +81,7 @@
         <div class="uk-modal-dialog">
             <button class="uk-modal-close-full uk-close-large" type="button" uk-close></button>
             <div class="uk-flex uk-flex-middle uk-flex-center" data-uk-height-viewport>
-                <form class="uk-search uk-search-large uk-width-1-1 uk-text-center uk-padding-small" method="get" autocomplete="off">
+                <form asp-action="Search" asp-controller="Home" class="uk-search uk-search-large uk-width-1-1 uk-text-center uk-padding-small" method="get" autocomplete="off">
 
                     <input class="uk-search-input" type="search" name="q" placeholder="جستجو کنید ...">
 

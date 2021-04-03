@@ -53,45 +53,7 @@
 
 @section Scripts{
     <script src="~/lib/clamp/clamp.min.js"></script>
-    <script>
-        var pageSize = window.innerWidth;
-        var lines = 10;
-        if (pageSize > 1200) {
-            lines = 4;
-        } else if (pageSize > 960 && pageSize < 1200) {
-            lines = 2;
-        } else if (pageSize < 960 && pageSize > 640) {
-            lines = 3;
-        }
-        $('.details .desc').each(function (i, e) {
-            $clamp(e, { clamp: lines });
-        });
-        $(window).resize(function () {
-            pageSize = window.innerWidth;
-            lines = 10;
-            if (pageSize > 1200) {
-                lines = 4;
-            } else if (pageSize > 960 && pageSize < 1200) {
-                lines = 2;
-            } else if (pageSize < 960 && pageSize > 640) {
-                lines = 3;
-            }
-            $('.details .desc').each(function (i, e) {
-                $clamp(e, { clamp: lines });
-            });
-        });
-        function changePage() {
-            var url = '/catalog/' + $('#route-hidden').val() + '?' + $('.catalog-sort').serialize();
-            window.location.href = url;
-        }
-        $('.catalog-sort .btn').on('click', function () {
-            var value = $(this).data('val');
-            $(this).parent().find('input').val(value);
-            $('.catalog-sort .btn').removeClass('active');
-            $(this).addClass('active');
-            changePage();
-        });
-    </script>
+    <script src="~/js/catalog.min.js" asp-append-version="true"></script>
 }
 
 <div class="page-header uk-cover-container uk-background-cover" data-src="/img/catalog.jpg" data-uk-img>
@@ -187,6 +149,15 @@
                             </div>
                         </div>
 
+                    </div>
+                </div>
+            }
+
+            if (Model.PageCount > 1)
+            {
+                <div>
+                    <div class="uk-text-center uk-width-1-1" dir="ltr">
+                        @Html.PagedListPager(Model, page => Url.Action("Catalog", new { p = page, route = route, size = Model.PageSize, style = ViewBag.style, sort = sort }))
                     </div>
                 </div>
             }

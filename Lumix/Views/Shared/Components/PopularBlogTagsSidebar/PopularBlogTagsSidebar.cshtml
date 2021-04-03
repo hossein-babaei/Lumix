@@ -9,7 +9,7 @@
             foreach (var item in Model)
             {
                 <div>
-                    <a class="tag-badge xs" asp-action="BlogTags" asp-route-route="@item.Route">@item.Title</a>
+                    <a class="tag-badge xs" asp-action="BlogTag" asp-route-route="@item.Route">@item.Title</a>
                 </div>
             }
         }

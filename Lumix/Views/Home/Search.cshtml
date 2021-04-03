@@ -1,0 +1,144 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<CatalogVM>
+@inject Helpers.ILinkTools _linkTools
+
+@{
+    var pageSizeList = new List<int> { 12, 15, 18, 21 };
+    string sort = ViewData["Sort"].ToString();
+
+    string styleClass = "uk-width-1-2@m";
+    if (ViewBag.style != null)
+    {
+        if (ViewBag.style == 1)
+        {
+            styleClass = "uk-width-1-1";
+        }
+    }
+}
+
+@section Meta{
+    <title>جستجو در محصولات</title>
+    <meta name="robots" content="none" />
+}
+
+@section Links{
+    <link href="~/css/pagedlist.min.css" rel="stylesheet" asp-append-version="true" />
+}
+
+@section Scripts{
+    <script src="~/lib/clamp/clamp.min.js"></script>
+    <script src="~/js/search.min.js" asp-append-version="true"></script>
+}
+
+<div class="page-header uk-cover-container uk-background-cover" data-src="/img/catalog.jpg" data-uk-img>
+    <div class="uk-container">
+        <h2 class="uk-text-bold">جستجو در محصولات</h2>
+        <ul class="uk-breadcrumb">
+            <li><a asp-action="Index">خانه</a></li>
+            <li><span>جستجو @ViewBag.q</span></li>
+        </ul>
+    </div>
+</div>
+
+<input type="hidden" value="@ViewBag.q" id="route-hidden" />
+<div class="pb100 pt100 uk-container">
+    <div class="uk-grid-medium uk-child-width-1-1" data-uk-grid>
+
+        <div>
+            <form class="catalog-sort">
+                <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-4@m uk-flex-middle" data-uk-grid>
+
+                    <div class="btn-container uk-visible@m">
+                        @if (ViewBag.style != null)
+                        {
+                            <input name="style" type="hidden" value="@ViewBag.style" />
+                            <span data-val="0" class="btn @if (ViewBag.style == 0) { <text>active</text> }" data-uk-icon="icon: thumbnails; ratio: 1.3"></span>
+                            <span data-val="1" class="btn @if (ViewBag.style == 1) { <text>active</text> }" data-uk-icon="icon: list; ratio: 1.3"></span>
+                        }
+                        else
+                        {
+                            <input name="style" type="hidden" value="0" />
+                            <span data-val="0" class="btn active" data-uk-icon="icon: thumbnails; ratio: 1.3"></span>
+                            <span data-val="1" class="btn" data-uk-icon="icon: list; ratio: 1.3"></span>
+                        }
+                    </div>
+
+                    <div>
+                        <select class="uk-select" name="sort" onchange="changePage()">
+                            <!option value="newest" @if (sort.Equals("newest")) { <text> selected="selected" </text> }>مرتب سازی بر اساس جدیدترین</!option>
+                            <!option value="oldest" @if (sort.Equals("oldest")) { <text> selected="selected" </text> }>مرتب سازی بر اساس قدیمی ترین</!option>
+                            <!option value="popular" @if (sort.Equals("popular")) { <text> selected="selected" </text> }>مرتب سازی بر اساس محبوب ترین</!option>
+                            <!option value="special" @if (sort.Equals("special")) { <text> selected="selected" </text> }>مرتب سازی بر اساس ویژه</!option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <select class="uk-select" name="size" onchange="changePage()">
+                            @foreach (var size in pageSizeList)
+                            {
+                                <!option value="@size" @if (Model.PageSize.Equals(size)) { <text> selected="selected" </text> }>@size</!option>
+                            }
+                        </select>
+                    </div>
+
+                    <div><p>نمایش @Model.PageSize نتیجه در هر صفحه</p></div>
+                </div>
+            </form>
+        </div>
+
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                string encodedTitle = _linkTools.EncodePersianLink(item.Title.ToLowerInvariant());
+
+                <div class="@styleClass">
+                    <div class="catalog-box uk-transition-toggle">
+
+                        <div class="uk-grid-small uk-child-width-1-1" data-uk-grid>
+                            <div class="uk-width-auto@s">
+                                <div class="uk-inline-clip">
+                                    @if (item.IsSpecial)
+                                    {
+                                        <div class="special-badge">ویژه</div>
+                                    }
+
+                                    <img class="uk-transition-scale-up uk-transition-opaque" data-src="/img/product/@item.Id/@item.Picture" alt="@item.Title" data-uk-img />
+                                </div>
+                            </div>
+                            <div class="uk-width-expand@s">
+                                <div class="details">
+                                    <h2 class="uk-margin-remove uk-text-bold uk-h4">@item.Title</h2>
+                                    <p class="sm uk-text-bold">کد: <span>@item.Code</span></p>
+                                    <p class="sm desc">@item.Description</p>
+                                    <a class="uk-button uk-button-secondary uk-button-small" asp-action="Product" asp-route-code="@item.Code" asp-route-title="@encodedTitle">مشاهده</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+            if (Model.PageCount > 1)
+            {
+                <div>
+                    <div class="uk-text-center uk-width-1-1" dir="ltr">
+                        @Html.PagedListPager(Model, page => Url.Action("Search", new { p = page, q = ViewBag.q, size = Model.PageSize, style = ViewBag.style, sort = sort }))
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div>
+                <div class="catalog-box uk-text-center uk-padding">
+                    <span class="uk-text-danger" data-uk-icon="icon: info; ratio: 4"></span>
+                    <p>نتیجه ای برای جستجو عبارت <strong>"@ViewBag.q"</strong> پیدا نشد.</p>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

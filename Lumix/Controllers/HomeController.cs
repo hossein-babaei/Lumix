@@ -72,6 +72,50 @@ namespace Lumix.Controllers
             });
         }
 
+        [HttpGet("/search")]
+        public async Task<IActionResult> Search(string q, int? p, int? size, int? style, string sort = "")
+        {
+            if (string.IsNullOrWhiteSpace(q))
+            {
+                TempData["msg"] = "درخواست شما غیر مجاز است. |danger";
+                return Redirect(Request.Headers["Referer"].ToString());
+            }
+
+            var pageNum = p ?? 1;
+            var pageSize = size ?? 12;
+
+            var query = db.Product.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Picture) && a.ProductGallery.Any() && a.Title.Contains(q) && a.Description.Contains(q)).Select(a => new CatalogVM
+            {
+                Clicks = a.Clicks,
+                Code = a.Code,
+                Description = a.Description,
+                Id = a.Id,
+                IsSpecial = a.IsSpecial,
+                LastUpdate = a.LastUpdate,
+                Picture = a.Picture,
+                Stock = a.Stock,
+                Title = a.Title
+            });
+
+            query = sort switch
+            {
+                "newest" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.LastUpdate),
+                "oldest" => query.OrderByDescending(a => a.Stock).ThenBy(a => a.LastUpdate),
+                "popular" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.Clicks),
+                "special" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.IsSpecial),
+                _ => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.LastUpdate),
+            };
+
+            if (style.HasValue)
+            {
+                ViewBag.style = style.Value;
+            }
+            ViewData["Sort"] = sort;
+            ViewBag.q = q;
+
+            return View(await query.ToPagedListAsync(pageNum, pageSize));
+        }
+
         [HttpPost("/ajax-search")]
         public async Task<IActionResult> AjaxSearch(string keyword)
         {
