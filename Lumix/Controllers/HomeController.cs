@@ -44,6 +44,10 @@ namespace Lumix.Controllers
 
             return View(new HomeVM
             {
+                HomeBlogDescription = config.HomeBlogDescription,
+                HomeCustomersDescription = config.HomeCustomersDescription,
+                PopularProductsDescription = config.PopularProductsDescription,
+                SpecialProductsDescription = config.SpecialProductsDescription,
                 Domain = string.IsNullOrWhiteSpace(config.Domain) ? ConfigurationManager.AppSetting["Config:Domain"] : config.Domain,
                 Title = config.HomeTitle,
                 Description = config.HomeMetaDesc,
@@ -53,7 +57,7 @@ namespace Lumix.Controllers
                 Slides = await db.MainSlider.AsNoTracking().Where(a => a.Date.AddDays(a.Expire.Value) > DateTime.Now).OrderBy(a => a.Sort).ToListAsync(),
                 HomeCategoryBoxes = await db.HomeCategoryBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync(),
                 HomeFeatureBoxes = await db.HomeFeatureBoxes.AsNoTracking().OrderBy(a => a.Sort).ToListAsync(),
-                PopularProducts = await db.Product.AsNoTracking().OrderByDescending(a => a.Clicks).Select(a => new ProductShowcaseVM
+                PopularProducts = await db.Product.AsNoTracking().Where(a => !string.IsNullOrEmpty(a.Picture) && a.ProductGallery.Any()).OrderByDescending(a => a.Clicks).Select(a => new ProductShowcaseVM
                 {
                     Code = a.Code,
                     Id = a.Id,
@@ -61,7 +65,7 @@ namespace Lumix.Controllers
                     Stock = a.Stock,
                     Title = a.Title
                 }).Where(a => a.Stock).Take(8).ToListAsync(),
-                SpecialProducts = await db.Product.AsNoTracking().Where(a => a.Stock && a.IsSpecial).OrderByDescending(a => a.Title).Select(a => new ProductShowcaseVM
+                SpecialProducts = await db.Product.AsNoTracking().Where(a => a.Stock && a.IsSpecial && !string.IsNullOrEmpty(a.Picture) && a.ProductGallery.Any()).OrderByDescending(a => a.Title).Select(a => new ProductShowcaseVM
                 {
                     Code = a.Code,
                     Id = a.Id,

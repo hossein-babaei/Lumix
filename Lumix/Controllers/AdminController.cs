@@ -536,7 +536,7 @@ namespace Lumix.Controllers
         public async Task<IActionResult> Blog(int? pageNumber)
         {
             var pageNum = pageNumber ?? 1;
-            var onePageOfData = await db.Blog.Include(a => a.BlogTags).ThenInclude(a => a.Tag).OrderByDescending(a => a.Date).ToPagedListAsync(pageNum, 15);
+            var onePageOfData = await db.Blog.Include(a => a.ApplicationUser).Include(a => a.BlogTags).ThenInclude(a => a.Tag).OrderByDescending(a => a.Date).ToPagedListAsync(pageNum, 15);
             ViewBag.data = onePageOfData;
             return View();
         }
@@ -575,7 +575,7 @@ namespace Lumix.Controllers
                             using (Image img = Image.FromStream(picture.OpenReadStream()))
                             {
                                 var x = img.Resize(60, 60, true);
-                                var pathSm = Path.Combine(_environment.WebRootPath, "img\\Blog", "sm-" + fileName);
+                                var pathSm = Path.Combine(_environment.WebRootPath, "img\\blog", "sm-" + fileName);
                                 x.Save(pathSm);
                             }
 
