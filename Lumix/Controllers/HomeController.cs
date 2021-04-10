@@ -405,6 +405,12 @@ namespace Lumix.Controllers
         }
         #endregion
 
+        [Route("job")]
+        public IActionResult Job()
+        {
+            return Json("This website developed by Hossein Babaei (+989108897900).");
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

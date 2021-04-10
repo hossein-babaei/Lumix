@@ -1,4 +1,5 @@
 using Helpers;
+using Jobs;
 using Lumix.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -10,6 +11,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Quartz;
+using Quartz.Impl;
+using Quartz.Spi;
 using reCAPTCHA.AspNetCore;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
@@ -39,6 +43,12 @@ namespace Lumix
             services.Configure<FormOptions>(options => { options.MultipartBodyLengthLimit = 52428800; });
 
             services.AddHttpClient();
+
+            services.AddSingleton<IJobFactory, SingletonJobFactory>();
+            services.AddSingleton<ISchedulerFactory, StdSchedulerFactory>();
+            services.AddSingleton<KeepAliveJob>();
+            services.AddSingleton(new JobSchedule(jobType: typeof(KeepAliveJob), cronExpression: "0 */3 * ? * *"));
+            services.AddHostedService<QuartzHostedService>();
 
             services.Configure<CookieTempDataProviderOptions>(options =>
             {

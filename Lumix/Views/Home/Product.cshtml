@@ -5,7 +5,7 @@
     int i = 0;
     string encodedTitle = _linkTools.EncodePersianLink(Model.Title.ToLowerInvariant());
     string availability = "موجود";
-    if (Model.Stock)
+    if (!Model.Stock)
     {
         availability = "نا موجود";
     }
