@@ -19,7 +19,7 @@ namespace Jobs
         {
             using (var client = _clientFactory.CreateClient())
             {
-                var response = await client.GetAsync("https://lumix.parsmvc.ir/job");
+                var response = await client.GetAsync("https://lumixgroup.com/job");
             }
         }
     }
