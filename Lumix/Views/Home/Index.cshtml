@@ -382,7 +382,7 @@
                                             <a asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">@item.Title</a>
                                         </h3>
                                         <p class="sm">@item.Description</p>
-                                        <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id">بیشتر بخوانید</a>
+                                        <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">بیشتر بخوانید</a>
                                     </div>
 
                                 </div>
