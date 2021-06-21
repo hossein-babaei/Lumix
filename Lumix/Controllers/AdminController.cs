@@ -1828,7 +1828,7 @@ namespace Lumix.Controllers
         }
 
         [HttpPost]
-        public async Task<JsonResult> EditHomeFeatureBox(IFormFile image, int id)
+        public async Task<JsonResult> EditHomeFeatureBoxImage(IFormFile image, int id)
         {
             string stat;
             string msg;
@@ -2236,7 +2236,7 @@ namespace Lumix.Controllers
         {
             var pageNum = p ?? 1;
 
-            return View(await db.Product.OrderByDescending(a => a.LastUpdate).ToPagedListAsync(pageNum, 15));
+            return View(await db.Product.OrderByDescending(a => a.Id).ToPagedListAsync(pageNum, 15));
         }
 
         [HttpPost]

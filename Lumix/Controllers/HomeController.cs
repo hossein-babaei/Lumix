@@ -355,11 +355,11 @@ namespace Lumix.Controllers
 
             query = sort switch
             {
-                "newest" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.LastUpdate),
-                "oldest" => query.OrderByDescending(a => a.Stock).ThenBy(a => a.LastUpdate),
+                "newest" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.Id),
+                "oldest" => query.OrderByDescending(a => a.Stock).ThenBy(a => a.Id),
                 "popular" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.Clicks),
                 "special" => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.IsSpecial),
-                _ => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.LastUpdate),
+                _ => query.OrderByDescending(a => a.Stock).ThenByDescending(a => a.Id),
             };
             var data = await query.AsNoTracking().ToPagedListAsync(pageNum, pageSize);
 

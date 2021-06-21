@@ -9,10 +9,10 @@
     string sort = ViewData["Sort"].ToString();
     string domain = ViewData["Domain"].ToString();
 
-    string route = "catalog";
+    string route = "all";
     if (tagInfo.UniqueName != "all")
     {
-        route += $"/{tagInfo.UniqueName}";
+        route = $"{tagInfo.UniqueName}";
     }
 
     string styleClass = "uk-width-1-2@m";

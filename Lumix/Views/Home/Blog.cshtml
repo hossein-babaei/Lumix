@@ -72,7 +72,7 @@
 
                                 <div class="details">
                                     <h3 class="uk-margin-remove uk-text-bold uk-h4">
-                                        <a asp-action="BlogDetail" asp-route-id="@item.Id">@item.Title</a>
+                                        <a asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">@item.Title</a>
                                     </h3>
                                     <p class="sm">@item.Description</p>
                                     <a class="uk-button uk-button-text" asp-action="BlogDetail" asp-route-id="@item.Id" asp-route-title="@encodedTitle">بیشتر بخوانید</a>

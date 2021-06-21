@@ -49,7 +49,7 @@
                 var formData = new FormData($(this)[0]);
                 preloader();
                 $.ajax({
-                    url: '@Url.Action("EditHomeFeatureBox")',
+                    url: '@Url.Action("EditHomeFeatureBoxImage")',
                     type: 'POST',
                     data: formData,
                     async: true,
@@ -111,7 +111,7 @@
                     <div class="uk-width-1-1@s uk-width-4-5@m">
                         <form id="s-@item.Id" class="uk-form-stacked uk-grid-small" uk-grid>
                             <input type="hidden" name="Id" value="@item.Id" />
-                            <input type="hidden" name="Picture" value="@item.Logo" />
+                            <input type="hidden" name="Logo" value="@item.Logo" />
                             <div class="uk-width-1-1">
                                 <label class="uk-form-label"> @Html.DisplayNameFor(a => a.Title)</label>
                                 <div class="uk-form-controls">
