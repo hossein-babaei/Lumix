@@ -2289,6 +2289,7 @@ namespace Lumix.Controllers
         {
             if (ModelState.IsValid)
             {
+                p.Title = p.Title.Trim().Replace('-', '|');
                 p.Code = p.Code.ToLower().Trim().Replace(' ', '-');
 
                 if (await db.Product.AsNoTracking().AnyAsync(a => a.Title.Equals(p.Title) || a.Code.Equals(p.Code)))
@@ -2343,6 +2344,7 @@ namespace Lumix.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditProduct(Product p)
         {
+            p.Title = p.Title.Trim().Replace('-', '|');
             p.Code = p.Code.ToLower().Trim().Replace(' ', '-');
 
             if (await db.Product.AsNoTracking().AnyAsync(a => (a.Title.Equals(p.Title) || a.Code.Equals(p.Code)) && !a.Id.Equals(p.Id)))
@@ -2355,51 +2357,8 @@ namespace Lumix.Controllers
             {
                 var prd = await db.Product.FindAsync(p.Id);
 
-                if (!string.IsNullOrEmpty(prd.Picture))
-                {
-                    if (prd.Title != p.Title)
-                    {
-                        var path = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, prd.Picture);
 
-                        string name = p.Title.ToLower().Replace(' ', '-').Replace('|', '-').Replace('@', '-').Replace('#', '-').Replace('!', '-').Replace('%', '-') + "-" + Path.GetRandomFileName().Substring(0, 3);
-                        string ext = Path.GetExtension(path).ToLower();
-                        var fileName = name + ext;
-                        var newPath = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, fileName);
-
-                        var pathLg = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "lg-" + prd.Picture);
-                        var newPathLg = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "lg-" + fileName);
-
-                        var pathMd = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "md-" + prd.Picture);
-                        var newPathMd = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "md-" + fileName);
-
-                        var pathSm = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "sm-" + prd.Picture);
-                        var newPathSm = Path.Combine(_environment.WebRootPath, "img\\product\\" + p.Id, "sm-" + fileName);
-
-                        try
-                        {
-                            System.IO.File.Move(path, newPath);
-                            System.IO.File.Move(pathLg, newPathLg);
-                            System.IO.File.Move(pathMd, newPathMd);
-                            System.IO.File.Move(pathSm, newPathSm);
-
-                            prd.Picture = fileName;
-                            prd.Title = p.Title;
-                            db.Update(prd);
-                            await db.SaveChangesAsync();
-                        }
-                        catch (Exception e)
-                        {
-                            TempData["msg"] = $"عملیات با خطا مواجه شد. جزئیات: {e.Message}. Details: {e.InnerException.Message} |danger";
-                            return RedirectToAction("Product");
-                        }
-
-                    }
-                }
-                else
-                {
-                    prd.Title = p.Title;
-                }
-
+                prd.Title = p.Title;
                 prd.Code = p.Code;
                 prd.IsSpecial = p.IsSpecial;
                 prd.MetaDescription = p.MetaDescription;

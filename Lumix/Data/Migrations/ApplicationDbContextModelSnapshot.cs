@@ -226,6 +226,30 @@ namespace Lumix.Data.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<string>("FooterUrl1")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrl2")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrl3")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrl4")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrlTitle1")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrlTitle2")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrlTitle3")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterUrlTitle4")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Google")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");

@@ -167,5 +167,29 @@ namespace Lumix.Data
         [Display(Name = "توضیحات مشتریان ما صفحه خانه")]
         [StringLength(256, MinimumLength = 3, ErrorMessage = "{0} باید بین {2} تا {1} کاراکتر باشد.")]
         public string HomeCustomersDescription { get; set; }
+
+        [Display(Name = "لینک مفید اول")]
+        public string FooterUrl1 { get; set; }
+
+        [Display(Name = "عنوان لینک مفید اول")]
+        public string FooterUrlTitle1 { get; set; }
+
+        [Display(Name = "لینک مفید دوم")]
+        public string FooterUrl2 { get; set; }
+
+        [Display(Name = "عنوان لینک مفید دوم")]
+        public string FooterUrlTitle2 { get; set; }
+
+        [Display(Name = "لینک مفید سوم")]
+        public string FooterUrl3 { get; set; }
+
+        [Display(Name = "عنوان لینک مفید سوم")]
+        public string FooterUrlTitle3 { get; set; }
+
+        [Display(Name = "لینک مفید چهارم")]
+        public string FooterUrl4 { get; set; }
+
+        [Display(Name = "عنوان لینک مفید چهارم")]
+        public string FooterUrlTitle4 { get; set; }
     }
 }

@@ -97,6 +97,14 @@ namespace Lumix.Models
         public string Google { get; set; }
         public string Youtube { get; set; }
         public string Whatsapp { get; set; }
+        public string FooterUrl1 { get; set; }
+        public string FooterUrlTitle1 { get; set; }
+        public string FooterUrl2 { get; set; }
+        public string FooterUrlTitle2 { get; set; }
+        public string FooterUrl3 { get; set; }
+        public string FooterUrlTitle3 { get; set; }
+        public string FooterUrl4 { get; set; }
+        public string FooterUrlTitle4 { get; set; }
     }
 
     public class AdminDashboardVM

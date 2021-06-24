@@ -35,7 +35,15 @@ namespace Lumix.Components
                 Twitter = a.Twitter,
                 Whatsapp = a.Whatsapp,
                 Youtube = a.Youtube,
-                SiteName = a.SiteName
+                SiteName = a.SiteName,
+                FooterUrl1 = a.FooterUrl1,
+                FooterUrlTitle1 = a.FooterUrlTitle1,
+                FooterUrl2 = a.FooterUrl2,
+                FooterUrl3 = a.FooterUrl3,
+                FooterUrl4 = a.FooterUrl4,
+                FooterUrlTitle2 = a.FooterUrlTitle2,
+                FooterUrlTitle3 = a.FooterUrlTitle3,
+                FooterUrlTitle4 = a.FooterUrlTitle4
             }).FirstAsync());
         }
     }

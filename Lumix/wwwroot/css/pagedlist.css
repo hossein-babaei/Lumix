@@ -18,7 +18,7 @@
   line-height: 1.428571429;
   text-decoration: none;
   background-color: #f5f5f5;
-  border: 1px solid #0d7d7e;
+  border: 1px solid #171616;
 }
 
 .pagination > li:first-child > a,
@@ -50,8 +50,8 @@
         z-index: 2;
         color: #f5f5f5;
         cursor: default;
-        background-color: #0d7d7e;
-        border-color: #0d7d7e;
+        background-color: #171616;
+        border-color: #171616;
     }
 
 .pagination > .disabled > span,
