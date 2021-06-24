@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net5.0</TargetFramework>
     <UserSecretsId>aspnet-Lumix-752E7634-0AB0-424F-AA62-B6732047B202</UserSecretsId>
+    <ApplicationIcon>wwwroot\favicon\favicon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -33,6 +34,10 @@
   <ItemGroup>
     <None Include="bundleconfig.json" />
     <None Include="wwwroot\js\home.min.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\favicon\" />
   </ItemGroup>
 
 </Project>
